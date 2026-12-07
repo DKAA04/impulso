@@ -10,12 +10,14 @@ import { SeccionTitulada } from "@/components/sitio/seccion-titulada";
 import { Tarjeta } from "@/components/sitio/tarjeta";
 import { SoloDev } from "@/components/sitio/texto-rico";
 import { contacto, eventosAcademicos2022, titulo, webinars2020 } from "@/content/formacion";
+import { metadatosPagina } from "@/lib/metadatos";
 
-export const metadata: Metadata = {
-  title: "Formación",
-  description:
+export const metadata: Metadata = metadatosPagina({
+  titulo: "Formación",
+  descripcion:
     "Formación y capacitación de Impulso: grabaciones de los webinars gratuitos de 2020 para docentes y talleres de Reto Impulso 2022.",
-};
+  ruta: "/impulso/formacion/",
+});
 
 const migas = [{ etiqueta: "Impulso", href: "/impulso/" }];
 

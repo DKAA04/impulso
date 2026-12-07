@@ -12,7 +12,7 @@ export const MODO_DEV = process.env.NODE_ENV === "development";
 /** Marca visible de una cifra pendiente (solo en desarrollo). */
 export function MarcaPendiente({ cifra }: { cifra: CifraPendiente }) {
   return (
-    <mark className="pendiente-dev" title={`Pendiente: ${cifra.motivo}`}>
+    <mark className="marca-dev" title={`Pendiente: ${cifra.motivo}`}>
       {cifra.original}
     </mark>
   );
@@ -80,8 +80,8 @@ export function Parrafos({ textos, className }: { textos: readonly Texto[]; clas
 export function SoloDev({ motivo, children }: { motivo: string; children?: ReactNode }) {
   if (!MODO_DEV) return null;
   return (
-    <div className="solo-dev" role="note">
-      <p className="solo-dev__etiqueta">Solo en desarrollo · no se publica: {motivo}</p>
+    <div className="bloque-dev" role="note">
+      <p className="bloque-dev__etiqueta">Solo en desarrollo · no se publica: {motivo}</p>
       {children}
     </div>
   );

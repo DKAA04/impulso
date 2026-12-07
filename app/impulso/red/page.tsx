@@ -12,12 +12,14 @@ import { ListaBloques, type ItemBloque } from "@/components/sitio/lista-bloques"
 import { SeccionTitulada } from "@/components/sitio/seccion-titulada";
 import { MarcaPendiente, Parrafo, Parrafos, resolverValor, SoloDev } from "@/components/sitio/texto-rico";
 import { cifras, dudas, encabezado, enlacesDeInteres, miembros, porQueSerMiembro, principios, queEs } from "@/content/red";
+import { metadatosPagina } from "@/lib/metadatos";
 
-export const metadata: Metadata = {
-  title: "Red Impulso",
-  description:
+export const metadata: Metadata = metadatosPagina({
+  titulo: "Red Impulso",
+  descripcion:
     "Red Impulso: comunidad escolar gratuita de aprendizaje sobre innovación y emprendimiento para colegios públicos y privados del Perú. Principios, beneficios y cómo unirse.",
-};
+  ruta: "/impulso/red/",
+});
 
 const migas = [{ etiqueta: "Impulso", href: "/impulso/" }];
 

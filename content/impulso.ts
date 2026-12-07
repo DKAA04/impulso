@@ -40,7 +40,8 @@ export const proyectos = {
     {
       titulo: "Reto Impulso",
       texto: [
-        "Fundado en 2020, el Concurso Nacional de Innovación y Emprendimiento Escolar «Reto Impulso» es uno de los más importantes del país. Durante sus dos ediciones pasadas, ha convocado a ",
+        // Corrección (Fase 3): «Durante sus dos ediciones pasadas» → «En sus ediciones anteriores» (hay cuatro ediciones; decisión de Angel).
+        "Fundado en 2020, el Concurso Nacional de Innovación y Emprendimiento Escolar «Reto Impulso» es uno de los más importantes del país. En sus ediciones anteriores, ha convocado a ",
         pendiente("más de 45 equipos de más de 17 regiones", "Alcance acumulado del Reto en conflicto (CONTENT.md §3).", "equipos de distintas regiones"),
         " de Perú, recibiendo el apoyo de entidades como la SBS, SUNAT, la CCL y varias universidades.",
       ],
@@ -87,7 +88,8 @@ export const publicaciones = {
 export const redesSociales = {
   titulo: "Redes sociales",
   texto:
-    "Síganos en nuestras redes sociales para mantenerse en al tanto de todas nuestras novedades (clic en los íconos):",
+    // Corrección (Fase 3): «en al tanto» → «al tanto».
+    "Síganos en nuestras redes sociales para mantenerse al tanto de todas nuestras novedades (clic en los íconos):",
   correo: "También puedes escribirnos a impulso@cidedidactica.org",
 };
 

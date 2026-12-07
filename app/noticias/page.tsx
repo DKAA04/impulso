@@ -8,11 +8,14 @@ import { EncabezadoPagina } from "@/components/sitio/encabezado-pagina";
 import { Tarjeta } from "@/components/sitio/tarjeta";
 import { SoloDev } from "@/components/sitio/texto-rico";
 import { noticias } from "@/content/noticias";
+import { metadatosPagina } from "@/lib/metadatos";
 
-export const metadata: Metadata = {
-  title: "Noticias",
-  description: "Últimos eventos y noticias de Incuba School, Reto Impulso y la Red Impulso.",
-};
+export const metadata: Metadata = metadatosPagina({
+  titulo: "Noticias",
+  descripcion:
+    "Últimos eventos y noticias de Incuba School, Reto Impulso y la Red Impulso.",
+  ruta: "/noticias/",
+});
 
 export default function Noticias() {
   return (

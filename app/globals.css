@@ -186,7 +186,7 @@
 
 /* ── Marcas de desarrollo (components/sitio/texto-rico.tsx) ─────────────────
    Solo existen en `npm run dev`; en el export no se renderizan. */
-.pendiente-dev {
+.marca-dev {
   background: #fff1b8;
   color: #5c1a0e;
   outline: 2px dashed #b42318;
@@ -194,19 +194,19 @@
   padding: 0 0.15em;
   cursor: help;
 }
-.solo-dev {
+.bloque-dev {
   border: 2px dashed #b42318;
   border-radius: var(--radius);
   padding: 1rem 1.25rem;
   background: rgb(255 241 184 / 0.35);
 }
-.solo-dev__etiqueta {
+.bloque-dev__etiqueta {
   font-size: var(--text-small);
   font-weight: 700;
   color: #b42318;
   margin-bottom: 0.75rem;
 }
-.tono-noche .solo-dev__etiqueta {
+.tono-noche .bloque-dev__etiqueta {
   color: #ffb4a8;
 }
 

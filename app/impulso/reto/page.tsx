@@ -15,12 +15,14 @@ import { aliadosEdicionesPasadas } from "@/content/aliados";
 import { ediciones } from "@/content/ediciones";
 import { cifras, contacto, edicionDestacada2024, edicionesPasadas, encabezado, porQueParticipar, queEs } from "@/content/reto";
 import { ordinalEdicion } from "@/lib/ediciones";
+import { metadatosPagina } from "@/lib/metadatos";
 
-export const metadata: Metadata = {
-  title: "Reto Impulso",
-  description:
+export const metadata: Metadata = metadatosPagina({
+  titulo: "Reto Impulso",
+  descripcion:
     "Reto Impulso, Competencia Nacional de Innovación y Emprendimiento Escolar fundada en 2020: qué es, por qué participar y sus ediciones pasadas.",
-};
+  ruta: "/impulso/reto/",
+});
 
 const migas = [{ etiqueta: "Impulso", href: "/impulso/" }];
 

@@ -82,7 +82,8 @@ const edicion2020: Edicion = {
     titulo: "Aspectos generales",
     parrafos: [
       [
-        "RETO IMPULSO es una competencia de emprendimiento e innovación escolar, dirigida a colegios públicos, privados y de administración mixta, de Lima y el interior del país. Durante esta primera edición,  participaron ",
+        // Corrección (Fase 3): doble espacio.
+        "RETO IMPULSO es una competencia de emprendimiento e innovación escolar, dirigida a colegios públicos, privados y de administración mixta, de Lima y el interior del país. Durante esta primera edición, participaron ",
         pendiente("casi 400 estudiantes y docentes, de 53 colegios de 19 regiones", "Alcance 2020 en conflicto (CONTENT.md §3).", "estudiantes y docentes de colegios de distintas regiones"),
         " del país.",
       ],
@@ -122,7 +123,8 @@ const edicion2020: Edicion = {
       "Describa brevemente su producto o servicio.",
       "¿Quiénes son sus posibles consumidores? (Cliente potencial)",
       "¿Existe competencia para su producto actualmente? De existir, ¿cuál es?",
-      "Considerando la etapa inicial de la empresas: ¿Cuánto podría costar producir una unidad del producto (o del servicio)?",
+      // Corrección (Fase 3): «de la empresas» → «de las empresas».
+      "Considerando la etapa inicial de las empresas: ¿Cuánto podría costar producir una unidad del producto (o del servicio)?",
       "¿En cuánto venderían una unidad del producto (o servicio)?",
       "¿Cuánto dinero se necesitaría como mínimo para implementar su idea de negocio? Indique un estimado en soles.",
       "De contar con el dinero, ¿en cuánto tiempo se podría implementar el negocio?",
@@ -150,7 +152,7 @@ const edicion2020: Edicion = {
   clasificados: {
     texto: [
       "Luego de la primera fase, clasificaron ",
-      pendiente("30 colegios", "El mapa de clasificados por región suma 27, no 30.", "colegios"),
+      pendiente("30 colegios", "El mapa de clasificados por región suma 27, no 30.", "varios colegios"),
       " a la segunda etapa, de los cuales, solo 10 clasificaron a la fase final:",
     ],
     // Transcrito del mapa «¿De qué regiones provienen los clasificados a la segunda fase de Reto Impulso?».
@@ -432,7 +434,9 @@ const edicion2024: Edicion = {
     titulo: "Presentación",
     parrafos: [
       "En 2019, el Índice Mundial de Innovación (OMPI) reportó que el Perú es uno de los 5 países más innovadores de Latinoamérica. Nuestro país también se sitúa como el país con mayor espíritu emprendedor en la región según un estudio del Global Entrepreneurship Monitor (GEM). Pese a ello, el 75% de los emprendimientos peruanos fracasan antes de los 4 años y casi el 50% fracasa antes de cumplir el año, como reporta la Fundación Romero. A pesar del gran capital humano para la innovación y el emprendimiento, la mayoría de emprendedores peruanos no se encuentran capacitados para el reto de liderar sus negocios. Por lo tanto, existe un claro desafío en fortalecer las capacidades de los emprendedores en el país. Según el MINEDU (2018), apenas 3 de cada 10 jóvenes en el Perú acceden a educación superior (universitaria o técnica), por ello, iniciativas educativas sobre el emprendimiento deben apuntar a centros educativos con mayor alcance, como las escuelas.",
-      "Es en este contexto nace la primera edición de Reto Impulso en 2020; para contribuir con la educación de emprendedoras y emprendedores en su etapa escolar. Para nuestra cuarta entrega,  no hemos dejado de considerar el componente formativo. Por ello, los equipos no se registran con un plan de negocios elaborado. En su lugar, cada equipo presenta una idea de negocio que desarrollarán apoyándose en la asesoría que recibirán durante el concurso, con el objetivo de hacer de su idea un proyecto autosostenible.",
+      // Corrección (Fase 3): doble espacio.
+      // Corrección (Fase 3): «Es en este contexto nace» → «Es en este contexto que nace».
+      "Es en este contexto que nace la primera edición de Reto Impulso en 2020; para contribuir con la educación de emprendedoras y emprendedores en su etapa escolar. Para nuestra cuarta entrega, no hemos dejado de considerar el componente formativo. Por ello, los equipos no se registran con un plan de negocios elaborado. En su lugar, cada equipo presenta una idea de negocio que desarrollarán apoyándose en la asesoría que recibirán durante el concurso, con el objetivo de hacer de su idea un proyecto autosostenible.",
       // TODO(Angel): jerarquía antigua — «Desde el Programa IMPULSO…».
       // Corrección (OK de Angel, 2B): «cuarte entrega» → «cuarta entrega».
       "En línea con concursos y organizaciones de alcance internacional, y sumándose a los esfuerzos de organismos internacionales, esta cuarta edición del Reto Impulso ha mantenido el Premio ODS propuesto desde 2022. Este se enfocará en los proyectos de emprendimiento destinados a contribuir con los Objetivos de Desarrollo Sostenible 2030 (ODS). De esta manera, buscamos desarrollar en cada participante una visión de un futuro sostenible y con impacto positivo en el mundo. Desde el Programa IMPULSO, esperamos que esta cuarta entrega pueda contribuir positivamente en la formación de cada participante; así como proveer un espacio para la formación de nuevos lazos de amistad y generar conciencia sobre el impacto positivo que la juventud puede generar en nuestra sociedad.",

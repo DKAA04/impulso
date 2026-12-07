@@ -1,6 +1,18 @@
 // Datos globales del sitio (docs/CONTENT.md §1). Rutas internas con barra final
 // porque next.config.ts usa trailingSlash: true y el export no tiene redirecciones.
 
+/**
+ * Indexación en buscadores. false = cada página lleva <meta name="robots"
+ * content="noindex"> (sitio en revisión). Para publicar: poner true, `npm run
+ * build` y volver a subir out/ (ver docs/DESPLIEGUE.md).
+ */
+export const INDEXABLE = false;
+
+/** URL pública del sitio, con la ruta base. Sin barra final. */
+export const SITIO_URL = "https://www.metadidactas.org/incuba-school";
+
+export const NOMBRE_SITIO = "Incuba School";
+
 export type EnlaceNav = { href: string; etiqueta: string };
 
 export const navegacion: EnlaceNav[] = [

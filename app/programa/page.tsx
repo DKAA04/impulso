@@ -12,12 +12,14 @@ import { SeccionTitulada } from "@/components/sitio/seccion-titulada";
 import { Parrafo, Parrafos, SoloDev } from "@/components/sitio/texto-rico";
 import { apoyo, certificacion, cursoEscolares, modeloEducativo, programas, queHacemos } from "@/content/programa";
 import { cn } from "@/lib/utils";
+import { metadatosPagina } from "@/lib/metadatos";
 
-export const metadata: Metadata = {
-  title: "Programa",
-  description:
+export const metadata: Metadata = metadatosPagina({
+  titulo: "Programa",
+  descripcion:
     "Incuba School: programa gratuito de innovación y emprendimiento para escolares en Thinkific, con programas para docentes y colegios en preparación.",
-};
+  ruta: "/programa/",
+});
 
 export default function Programa() {
   const { enlaces } = cursoEscolares;

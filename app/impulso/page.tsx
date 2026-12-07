@@ -12,12 +12,14 @@ import { Tarjeta } from "@/components/sitio/tarjeta";
 import { Parrafo, Parrafos, SoloDev } from "@/components/sitio/texto-rico";
 import { encabezado, formacion, paginaProyecto2020, presentacion, proyectos, publicaciones } from "@/content/impulso";
 import { contacto } from "@/content/nosotros";
+import { metadatosPagina } from "@/lib/metadatos";
 
-export const metadata: Metadata = {
-  title: "Impulso",
-  description:
+export const metadata: Metadata = metadatosPagina({
+  titulo: "Impulso",
+  descripcion:
     "Impulso promueve el emprendimiento y la innovación en colegios públicos y privados del Perú con Reto Impulso, la Red Impulso y capacitaciones gratuitas.",
-};
+  ruta: "/impulso/",
+});
 
 export default function Impulso() {
   return (

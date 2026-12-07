@@ -11,12 +11,14 @@ import { ListaBloques } from "@/components/sitio/lista-bloques";
 import { SeccionTitulada } from "@/components/sitio/seccion-titulada";
 import { MarcaPendiente, Parrafos, SoloDev } from "@/components/sitio/texto-rico";
 import { contacto, ejesTransversales, equipoDirectivo2022, historia, misionVision, organizacion, principios, titulo } from "@/content/nosotros";
+import { metadatosPagina } from "@/lib/metadatos";
 
-export const metadata: Metadata = {
-  title: "Nosotros",
-  description:
+export const metadata: Metadata = metadatosPagina({
+  titulo: "Nosotros",
+  descripcion:
     "Historia, misión, principios y ejes transversales de Impulso e Incuba School, iniciativas de CIDE Didáctica (Centro de Investigación para el Desarrollo Educativo).",
-};
+  ruta: "/nosotros/",
+});
 
 export default function Nosotros() {
   return (

@@ -42,3 +42,7 @@ next-env.d.ts
 
 # Fotos con posibles menores: fuera de git hasta confirmar consentimiento (Fase 2A)
 /pendiente-consentimiento/
+
+# Artefactos de despliegue (docs/DESPLIEGUE.md)
+/incuba-school.zip
+/prueba-local/

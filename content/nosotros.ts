@@ -11,11 +11,13 @@ export const historia = {
   imagen: "nosotros/reconocimiento-municipalidad-lima" as const,
   parrafos: [
     // TODO(Angel): jerarquía antigua — «El Programa IMPULSO, una iniciativa de la ONG CIDE Didáctica…».
-    "El Programa IMPULSO, una iniciativa de la ONG CIDE Didáctica, surge de la necesidad de promover el emprendimiento y la innovación en colegios públicos, privados de Lima y el interior del país. Nace como iniciativa en 2019, cuando CIDE DIDÁCTICA colaboró con la FASE I (capacitación docente) del Concurso Lima Emprende, de la Municipalidad de Lima Metropolitana.",
+    // Corrección (Fase 3): «públicos, privados» → «públicos y privados».
+    "El Programa IMPULSO, una iniciativa de la ONG CIDE Didáctica, surge de la necesidad de promover el emprendimiento y la innovación en colegios públicos y privados de Lima y el interior del país. Nace como iniciativa en 2019, cuando CIDE DIDÁCTICA colaboró con la FASE I (capacitación docente) del Concurso Lima Emprende, de la Municipalidad de Lima Metropolitana.",
     [
       "En 2020, capacitamos a ",
       pendiente("miles de docentes (3652)", "Cifra de alcance en conflicto: el hub del Reto dice +3040 personas capacitadas en total (CONTENT.md §3).", "docentes"),
-      " a través de nuestros ciclo de webinars, y organizamos un concurso nacional de emprendimiento escolar en el que participaron ",
+      // Corrección (Fase 3): «nuestros ciclo» → «nuestro ciclo».
+      " a través de nuestro ciclo de webinars, y organizamos un concurso nacional de emprendimiento escolar en el que participaron ",
       pendiente("53 equipos de 19 regiones", "Alcance 2020 en conflicto (CONTENT.md §3).", "equipos de distintas regiones"),
       " del país. En 2021, organizamos un curso gratuito sobre emprendimiento donde participaron ",
       pendiente("más de 700 docentes", "Cifra de alcance sin confirmar (CONTENT.md §3).", "docentes"),
@@ -41,7 +43,8 @@ export const misionVision = {
 export const principios: { titulo: string; bloques: Bloque[] } = {
   titulo: "Principios",
   bloques: [
-    { titulo: "Inclusión", texto: "En impulso estamos comprometidos en hacer llegar la educación en emprendimiento  e innovación a todos los rincones del país, para ello, eliminamos la barrera de costos y de infraestructura." },
+    // Corrección (Fase 3): «En impulso» → «En Impulso» (nombre propio) y doble espacio en «emprendimiento  e».
+    { titulo: "Inclusión", texto: "En Impulso estamos comprometidos en hacer llegar la educación en emprendimiento e innovación a todos los rincones del país, para ello, eliminamos la barrera de costos y de infraestructura." },
     { titulo: "Actualización", texto: "Nuestros programas educativos y contenido académico están constantemente renovándose. Ello nos permite estar a la vanguardia de la educación en emprendimiento para adolescentes." },
     { titulo: "Comunidad", texto: "Buscamos generar un espacio de interacción y cooperación, a través de nuestra Red Impulso, cuya membresía es gratuita, y está disponible para colegios públicos y privados." },
     { titulo: "Práctica", texto: "El contenido de nuestras capacitaciones es 100% práctico, enfocado a aprovechar lo aprendido en la implementación y gestión de pequeños emprendimientos escolares en su etapa inicial." },
@@ -64,7 +67,8 @@ export const ejesTransversales: { titulo: string; intro: string; bloques: Bloque
       texto: "Todo emprendedor debe conocer que el ser humano tiene el deber de preservar su entorno, evitando o reduciendo el impacto ambiental de su actividad empresarial. Para ello, deberá conocer la normativa medioambiental vigente.",
     },
     { titulo: "Cultura previsional", texto: "Los jóvenes emprendedores deben ser conscientes de que llegará el momento de jubilarse, y que para ello necesitarán una pensión que les garantice seguridad social. Por ello, es crucial que aprendan el funcionamiento de la ONP y AFPs." },
-    { titulo: "Sensibilidad comunitaria", texto: "Los empresarios que necesita el país, deben estar comprometidos, no solo con el progreso de su empresas y sus empleados, sino también con el desarrollo de la comunidad en donde desarrollan sus actividades." },
+    // Corrección (Fase 3): «de su empresas» → «de sus empresas».
+    { titulo: "Sensibilidad comunitaria", texto: "Los empresarios que necesita el país, deben estar comprometidos, no solo con el progreso de sus empresas y sus empleados, sino también con el desarrollo de la comunidad en donde desarrollan sus actividades." },
     { titulo: "Cultura financiera", texto: "Resulta fundamental que nuestros emprendedores comprendan cómo funciona el sistema financiero, a fin de que puedan aprovechar sus beneficios. Esto, debe ir acompañado de un sólido conocimiento sobre finanzas personales." },
   ],
 };
@@ -85,7 +89,8 @@ export const equipoDirectivo2022: { titulo: string; personas: Persona[]; vigente
 export const contacto = {
   titulo: "Contacto",
   texto:
-    "¿Te gustaría que IMPULSO realice una capacitación para tu colegio o evento académico? Recuerda que puede contactarnos, en cualquier momento, escribiendo al correo impulso@cidedidactica.org",
+    // Corrección (Fase 3): «puede contactarnos» → «puedes contactarnos» (tuteo del resto de la frase).
+    "¿Te gustaría que IMPULSO realice una capacitación para tu colegio o evento académico? Recuerda que puedes contactarnos, en cualquier momento, escribiendo al correo impulso@cidedidactica.org",
 };
 
 /**
@@ -98,7 +103,8 @@ export const organizacion = {
     nombre: "CIDE Didáctica",
     nombreCompleto: "Centro de Investigación para el Desarrollo Educativo",
     logo: "marca/cide-didactica" as const,
-    href: "https://cidedidactica.org/",
+    // La portada de cidedidactica.org devuelve 404 (dic. 2026); se enlaza «Quiénes somos», que responde.
+    href: "https://cidedidactica.org/quienes-somos/",
   },
   metadidactas: { nombre: "Metadidactas", href: "https://www.metadidactas.org/" },
 };

@@ -72,7 +72,8 @@ export const cursoEscolares = {
         "Diapositivas: ¿Qué aprenderemos en esta unidad?",
         "Lectura: Mitos sobre el emprendimiento",
         "Video: ¿Qué debo saber de mí antes de emprender?",
-        "Video: ¿Qué es que lo que más me gusta?",
+        // Corrección (Fase 3): «¿Qué es que lo que…?» → «¿Qué es lo que…?» (typo en Thinkific: avisar para corregirlo allí también).
+        "Video: ¿Qué es lo que más me gusta?",
         "Video: ¿Qué es lo que nunca me cansaría de aprender?",
         "Video: ¿Cuáles son mis fortalezas y debilidades?",
         "Video: ¿Cuál es mi estilo de trabajo?",
@@ -104,7 +105,8 @@ export const apoyo = {
   aliados: ["ifeTec", "tecMonterrey"] satisfies IdAliado[],
   aclaracion: "** Incuba School no es una marca de (ni pertenece al) Tecnológico de Monterrey (ITEMS).",
   texto:
-    "Esta iniciativa fue incubada por su programa IFE Explora SUMMER 2022 y fue reconocido como uno de los diez mejores proyectos de la temporada.",
+    // Corrección (Fase 3): «reconocido» → «reconocida» (concuerda con «esta iniciativa»).
+    "Esta iniciativa fue incubada por su programa IFE Explora SUMMER 2022 y fue reconocida como uno de los diez mejores proyectos de la temporada.",
 };
 
 /** Bloque de contacto de la página (el formulario original tenía: Name, Email Address, Message). */

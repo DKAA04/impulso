@@ -32,7 +32,8 @@ export const principios: { titulo: string; bloques: Bloque[] } = {
   bloques: [
     { titulo: "Autonomía e independencia", texto: "Ningún colegio miembro tiene obligación de estandarizar alguna actividad que realice. Asimismo, ninguna decisión que involucre a todos los miembros será condicionante para su permanencia, salvo que se decida así por consenso total." },
     { titulo: "Carácter no lucrativo", texto: "La membresía es gratuita, así como todas las actividades que realiza. Asimismo, en caso de que alguna actividad posea un costo de inscripción, no será condicionante para su permanencia. Ningún miembro puede lucrar con la imagen de la Red." },
-    { titulo: "Compromiso y solidaridad", texto: "Ser miembro implica comprometerse con los fines y los objetivos de la institución. Si bien participar en todas la actividades no es obligatorio, esperamos que los miembros puedan asistir a las que les sean posibles, a fin de mantener activa la Red." },
+    // Corrección (Fase 3): «todas la actividades» → «todas las actividades».
+    { titulo: "Compromiso y solidaridad", texto: "Ser miembro implica comprometerse con los fines y los objetivos de la institución. Si bien participar en todas las actividades no es obligatorio, esperamos que los miembros puedan asistir a las que les sean posibles, a fin de mantener activa la Red." },
     { titulo: "Equidad", texto: "La Red Impulso permite a sus miembros tener las mismas oportunidades en los espacios de toma de decisiones, así como en las actividades académicas programadas. Además, siempre procuramos mantener espacios de consulta activos disponibles." },
     { titulo: "Cooperación", texto: "La RED IMPULSO sirve de apoyo y soporte a todos sus miembros en el desarrollo de sus actividades individuales y conjuntas, en la medida de sus posibilidades. Asimismo, promovemos que los miembros cooperen entre sí." },
     { titulo: "Apertura", texto: "Cualquier institución educativa, sin ninguna distinción, puede incorporarse a la RED IMPULSO, siempre y cuando comparta los principios de la misma, se comprometa a la consecución de sus objetivos y envíe su solicitud de anexión en el plazo establecido." },
@@ -54,7 +55,8 @@ export const porQueSerMiembro: { titulo: string; bloques: (Bloque & { enlace?: E
     {
       titulo: "Promovemos un espacio intercultural",
       texto: [
-        "Nuestro alcance nacional nos permite generar un espacio intercultural. En evento pasados, hemos logrado contar con colegios de ",
+        // Corrección (Fase 3): «En evento pasados» → «En eventos pasados».
+        "Nuestro alcance nacional nos permite generar un espacio intercultural. En eventos pasados, hemos logrado contar con colegios de ",
         pendiente("17 regiones", "Alcance acumulado en conflicto (CONTENT.md §3).", "distintas regiones"),
         ".",
       ],

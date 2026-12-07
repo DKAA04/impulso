@@ -4,6 +4,7 @@ import localFont from "next/font/local";
 
 import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/layout/site-header";
+import { INDEXABLE, NOMBRE_SITIO, SITIO_URL } from "@/content/site";
 import "./globals.css";
 
 const redHatDisplay = Red_Hat_Display({
@@ -31,12 +32,17 @@ const digitos = localFont({
 });
 
 export const metadata: Metadata = {
+  // Incluye la ruta base: las URLs relativas de canonical, og:url y og:image se
+  // componen a partir de aquí («/programa/» → …/incuba-school/programa/).
+  metadataBase: new URL(SITIO_URL),
   title: {
-    default: "Incuba School",
-    template: "%s · Incuba School",
+    default: NOMBRE_SITIO,
+    template: `%s · ${NOMBRE_SITIO}`,
   },
   description:
     "Incuba School, programa de CIDE Didáctica de formación en innovación y emprendimiento escolar. Incluye Impulso: Reto Impulso, Red Impulso y formación.",
+  // INDEXABLE = false (content/site.ts) → noindex en todas las páginas.
+  robots: INDEXABLE ? undefined : { index: false, follow: false },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

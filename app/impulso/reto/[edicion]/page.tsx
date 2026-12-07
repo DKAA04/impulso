@@ -16,6 +16,7 @@ import { SeccionTitulada } from "@/components/sitio/seccion-titulada";
 import { Parrafo, Parrafos, resolverTexto, SoloDev } from "@/components/sitio/texto-rico";
 import { edicionPorSlug, ediciones, type Edicion } from "@/content/ediciones";
 import { ordinalEdicion } from "@/lib/ediciones";
+import { metadatosPagina } from "@/lib/metadatos";
 
 // Solo las cuatro ediciones; cualquier otra ruta es 404 (requisito del export estático).
 export const dynamicParams = false;
@@ -29,10 +30,11 @@ type Props = { params: Promise<{ edicion: string }> };
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const e = edicionPorSlug((await params).edicion);
   if (!e) return {};
-  return {
-    title: `Reto Impulso ${e.anio}`,
-    description: `${ordinalEdicion(e)} de Reto Impulso (${e.anio}), Competencia Nacional de Innovación y Emprendimiento Escolar: presentación, cronograma, bases, aliados y resultados.`,
-  };
+  return metadatosPagina({
+    titulo: `Reto Impulso ${e.anio}`,
+    descripcion: `${ordinalEdicion(e)} de Reto Impulso (${e.anio}), Competencia Nacional de Innovación y Emprendimiento Escolar: presentación, cronograma, bases, aliados y resultados.`,
+    ruta: `/impulso/reto/${e.slug}/`,
+  });
 }
 
 const migas = [

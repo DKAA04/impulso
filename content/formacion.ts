@@ -156,5 +156,6 @@ export const talleresReto2022 = { slugEdicion: "2022" as const };
 export const contacto = {
   titulo: "Contacto",
   texto:
-    "¿Te gustaría que IMPULSO realice una capacitación para tu colegio o evento académico? Recuerda que puede contactarnos, en cualquier momento, escribiendo al correo impulso@cidedidactica.org",
+    // Corrección (Fase 3): «puede» → «puedes».
+    "¿Te gustaría que IMPULSO realice una capacitación para tu colegio o evento académico? Recuerda que puedes contactarnos, en cualquier momento, escribiendo al correo impulso@cidedidactica.org",
 };

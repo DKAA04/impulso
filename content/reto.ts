@@ -17,7 +17,8 @@ export const queEs: { titulo: string; parrafos: Texto[] } = {
       // Corrección (OK de Angel, 2B): se quita la coma suelta inicial del original («,Reto Impulso…»).
       "Reto Impulso es un espacio competitivo, pero también de aprendizaje, que congrega a jóvenes de secundaria de colegios públicos y privados de Lima y de todo el país. Desde su fundación, en Reto Impulso han participado ",
       pendiente("más de 100 instituciones educativas de 17 de las 26 regiones", "Alcance acumulado en conflicto (CONTENT.md §3).", "instituciones educativas de distintas regiones"),
-      " del Perú. A fin de lograr romper las barreras demográficas, y debido a los protocolos sanitarios, esta competencias se realiza de manera virtual.",
+      // Corrección (Fase 3): «esta competencias» → «esta competencia».
+      " del Perú. A fin de lograr romper las barreras demográficas, y debido a los protocolos sanitarios, esta competencia se realiza de manera virtual.",
     ],
   ],
 };
@@ -83,7 +84,8 @@ export const edicionesPasadas = {
 export const contacto = {
   titulo: "Contacto",
   texto:
-    "¿Te gustaría que IMPULSO realice una capacitación para tu colegio o evento académico? Recuerda que puede contactarnos, en cualquier momento, escribiendo al correo impulso@cidedidactica.org",
+    // Corrección (Fase 3): «puede» → «puedes».
+    "¿Te gustaría que IMPULSO realice una capacitación para tu colegio o evento académico? Recuerda que puedes contactarnos, en cualquier momento, escribiendo al correo impulso@cidedidactica.org",
 };
 
 // TODO(Angel): «Campeones 2023» en el hub vs pie «Campeones de Reto Impulso 2022 – UPC Campus San Miguel» en la página 2024. Pedir resultados 2022 y 2023.

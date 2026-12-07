@@ -14,12 +14,15 @@ import { aliadosEventosPasados } from "@/content/aliados";
 import { proyectos } from "@/content/impulso";
 import { queHacemos } from "@/content/programa";
 import { contacto } from "@/content/site";
+import { metadatosPagina } from "@/lib/metadatos";
 
-export const metadata: Metadata = {
-  title: { absolute: "Incuba School · Innovación y emprendimiento escolar" },
-  description:
+export const metadata: Metadata = metadatosPagina({
+  titulo: "Incuba School · Innovación y emprendimiento escolar",
+  descripcion:
     "Incuba School, programa de CIDE Didáctica: formación en innovación y emprendimiento para estudiantes, docentes y colegios del Perú. Incluye Reto Impulso y la Red Impulso.",
-};
+  ruta: "/",
+  tituloAbsoluto: true,
+});
 
 const [reto, red] = [proyectos.tarjetas[0], proyectos.tarjetas[1]];
 

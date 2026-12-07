@@ -41,7 +41,8 @@ export const noticias: Noticia[] = [
   {
     titulo: "¡Somos parte del IFE Explora 2022!",
     texto:
-      "Estamos muy felices de anunciarles que hemos sido aceptados en el IFE Explora, el programa de incubación de emprendimiento educativos del Tecnológico de Monterrey.",
+      // Corrección (Fase 3): «emprendimiento educativos» → «emprendimientos educativos».
+      "Estamos muy felices de anunciarles que hemos sido aceptados en el IFE Explora, el programa de incubación de emprendimientos educativos del Tecnológico de Monterrey.",
     imagen: "noticias/ife-explora-2022",
     // El botón «VER MÁS» del original no tiene enlace.
     href: null,

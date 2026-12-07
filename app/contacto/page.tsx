@@ -7,12 +7,14 @@ import { buttonVariants } from "@/components/ui/button";
 import { EncabezadoPagina } from "@/components/sitio/encabezado-pagina";
 import { Enlace } from "@/components/sitio/enlace";
 import { contacto, redes } from "@/content/site";
+import { metadatosPagina } from "@/lib/metadatos";
 
-export const metadata: Metadata = {
-  title: "Contacto",
-  description:
+export const metadata: Metadata = metadatosPagina({
+  titulo: "Contacto",
+  descripcion:
     "Contacta con Incuba School e Impulso por WhatsApp (+51 992 008 397) o por correo. Alejandro Tirado 217, oficina 505, Jesús María, Lima.",
-};
+  ruta: "/contacto/",
+});
 
 // Sin formulario por ahora (decisión de Angel, 2B).
 // TODO(Angel): ¿formulario con Formspree/Getform o mailto:? (BRIEF.md §4)

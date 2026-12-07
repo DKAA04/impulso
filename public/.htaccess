@@ -1,0 +1,26 @@
+# Incuba School: public_html/incuba-school/.htaccess (Hostinger, LiteSpeed/Apache)
+# Va en la carpeta del sitio, NO en la raíz de public_html (que no es nuestra).
+# Si al subir aparece un error 500, comentar la línea «Options -Indexes» (ver docs/DESPLIEGUE.md).
+
+# Página 404 propia (el servidor no la usa sola desde una subcarpeta).
+ErrorDocument 404 /incuba-school/404.html
+
+# No listar el contenido de carpetas sin index.html.
+Options -Indexes
+
+# El HTML, los .txt de navegación y el sitemap no se cachean de forma
+# agresiva, para que los cambios se vean nada más subirlos.
+<IfModule mod_headers.c>
+  <FilesMatch "\.(html|txt|xml)$">
+    Header set Cache-Control "public, max-age=0, must-revalidate"
+  </FilesMatch>
+</IfModule>
+
+# Imágenes: 30 días. (_next/static/, images/ y brand/ tienen su propio
+# .htaccess con la caché larga.)
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType image/webp "access plus 30 days"
+  ExpiresByType image/png "access plus 30 days"
+  ExpiresByType image/jpeg "access plus 30 days"
+</IfModule>
