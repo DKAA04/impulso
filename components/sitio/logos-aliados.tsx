@@ -10,13 +10,13 @@ export function LogosAliados({ ids, className }: { ids: readonly IdAliado[]; cla
       {ids.map((id) => {
         const a = aliados[id];
         const logo = (
-          <Imagen clave={a.logo} alt={a.nombre} className="max-h-16 w-auto object-contain" />
+          <Imagen clave={a.logo} alt={a.nombre} className="max-h-16 w-auto object-contain transition-transform duration-[var(--dur-media)] ease-[var(--ease-suave)] group-hover/logo:scale-[1.04]" />
         );
         const baldosa = "flex h-28 items-center justify-center rounded-lg border border-[rgb(24_40_61_/_0.12)] bg-blanco p-5";
         return (
           <li key={id}>
             {a.href ? (
-              <Enlace href={a.href} icono={false} className={cn(baldosa, "transition-colors hover:border-noche")}>
+              <Enlace href={a.href} icono={false} className={cn(baldosa, "group/logo transition-colors duration-300 hover:border-noche")}>
                 {logo}
               </Enlace>
             ) : (

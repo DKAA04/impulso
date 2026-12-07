@@ -27,12 +27,24 @@ export function Tarjeta({ titulo, href, etiquetaEnlace, imagen, antetitulo, chil
   return (
     <article
       className={cn(
-        "relative flex flex-col overflow-hidden rounded-xl border border-[rgb(24_40_61_/_0.16)] bg-blanco text-carbon",
-        href && "transition-colors hover:border-noche has-[a:focus-visible]:outline-[3px] has-[a:focus-visible]:outline-offset-[3px] has-[a:focus-visible]:outline-[color:var(--superficie-foco)] has-[a:focus-visible]:outline-solid",
+        "group/tarjeta relative flex flex-col overflow-hidden rounded-xl border border-[rgb(24_40_61_/_0.16)] bg-blanco text-carbon",
+        href && "transition-[border-color,box-shadow] duration-300 ease-out hover:border-noche hover:shadow-[0_1px_0_0_var(--color-noche)] has-[a:focus-visible]:outline-[3px] has-[a:focus-visible]:outline-offset-[3px] has-[a:focus-visible]:outline-[color:var(--superficie-foco)] has-[a:focus-visible]:outline-solid",
         className,
       )}
     >
-      {imagen && <Imagen clave={imagen} decorativa className="aspect-[4/3] w-full bg-marfil object-cover" />}
+      {imagen && (
+        <div className="overflow-hidden bg-marfil">
+          {/* Zoom muy leve al pasar: solo si la tarjeta es un enlace. */}
+          <Imagen
+            clave={imagen}
+            decorativa
+            className={cn(
+              "aspect-[4/3] w-full object-cover",
+              href && "transition-transform duration-[var(--dur-lenta)] ease-[var(--ease-suave)] group-hover/tarjeta:scale-[1.03]",
+            )}
+          />
+        </div>
+      )}
       <div className="flex flex-1 flex-col p-6">
         {antetitulo && <p className="mb-2 text-small text-carbon-suave">{antetitulo}</p>}
         <Titulo className="font-heading text-[1.375rem] leading-tight font-extrabold text-noche">
@@ -46,7 +58,7 @@ export function Tarjeta({ titulo, href, etiquetaEnlace, imagen, antetitulo, chil
         </Titulo>
         {children && <div className="mt-3 flex-1 text-carbon">{children}</div>}
         {href && etiquetaEnlace && (
-          <span aria-hidden className="mt-6 font-bold text-noche underline decoration-1 underline-offset-[0.25em]">
+          <span aria-hidden className="mt-6 font-bold text-noche underline decoration-1 underline-offset-[0.25em] transition-[text-decoration-thickness] duration-200 group-hover/tarjeta:decoration-2">
             {etiquetaEnlace}
           </span>
         )}

@@ -13,6 +13,7 @@ import { SeccionTitulada } from "@/components/sitio/seccion-titulada";
 import { MarcaPendiente, Parrafo, Parrafos, resolverValor, SoloDev } from "@/components/sitio/texto-rico";
 import { cifras, dudas, encabezado, enlacesDeInteres, miembros, porQueSerMiembro, principios, queEs } from "@/content/red";
 import { metadatosPagina } from "@/lib/metadatos";
+import { TransicionPagina } from "@/components/sitio/transicion-pagina";
 
 export const metadata: Metadata = metadatosPagina({
   titulo: "Red Impulso",
@@ -46,7 +47,7 @@ function beneficios(): ItemBloque[] {
 
 export default function Red() {
   return (
-    <>
+    <TransicionPagina>
       <EncabezadoPagina titulo={encabezado.titulo} bajada={encabezado.bajada} migas={migas} />
 
       <SeccionTitulada titulo={queEs.titulo}>
@@ -104,6 +105,6 @@ export default function Red() {
       </SeccionTitulada>
 
       <CierreContacto titulo={dudas.titulo} texto={dudas.texto} />
-    </>
+    </TransicionPagina>
   );
 }

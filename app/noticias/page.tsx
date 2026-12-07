@@ -9,6 +9,7 @@ import { Tarjeta } from "@/components/sitio/tarjeta";
 import { SoloDev } from "@/components/sitio/texto-rico";
 import { noticias } from "@/content/noticias";
 import { metadatosPagina } from "@/lib/metadatos";
+import { TransicionPagina } from "@/components/sitio/transicion-pagina";
 
 export const metadata: Metadata = metadatosPagina({
   titulo: "Noticias",
@@ -19,7 +20,7 @@ export const metadata: Metadata = metadatosPagina({
 
 export default function Noticias() {
   return (
-    <>
+    <TransicionPagina>
       <EncabezadoPagina titulo="Noticias" bajada="Últimos eventos y noticias" />
       <Section tono="marfil" aria-label="Lista de noticias">
         <Container>
@@ -44,6 +45,6 @@ export default function Noticias() {
         </Container>
       </Section>
       <CierreContacto texto="Para enterarte de las próximas actividades, síguenos en Facebook e Instagram o escríbenos a impulso@cidedidactica.org." />
-    </>
+    </TransicionPagina>
   );
 }

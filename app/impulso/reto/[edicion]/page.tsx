@@ -17,6 +17,7 @@ import { Parrafo, Parrafos, resolverTexto, SoloDev } from "@/components/sitio/te
 import { edicionPorSlug, ediciones, type Edicion } from "@/content/ediciones";
 import { ordinalEdicion } from "@/lib/ediciones";
 import { metadatosPagina } from "@/lib/metadatos";
+import { TransicionPagina } from "@/components/sitio/transicion-pagina";
 
 // Solo las cuatro ediciones; cualquier otra ruta es 404 (requisito del export estático).
 export const dynamicParams = false;
@@ -47,7 +48,7 @@ export default async function PaginaEdicion({ params }: Props) {
   if (!e) notFound();
 
   return (
-    <>
+    <TransicionPagina>
       <EncabezadoPagina titulo={`Reto Impulso ${e.anio}`} bajada={ordinalEdicion(e)} migas={migas} />
 
       <Presentacion e={e} />
@@ -106,7 +107,7 @@ export default async function PaginaEdicion({ params }: Props) {
           <ul className="grid gap-x-gutter border-t border-filete sm:grid-cols-2">
             {bloque.videos.map((v) => (
               <li key={v.url} className="border-b border-filete py-4">
-                <Enlace href={v.url} className="font-bold text-noche underline-offset-[0.25em] hover:underline">
+                <Enlace href={v.url} className="subrayado font-bold text-noche">
                   {v.titulo}
                 </Enlace>
               </li>
@@ -131,7 +132,7 @@ export default async function PaginaEdicion({ params }: Props) {
       <OtrasEdiciones actual={e.slug} />
 
       <CierreContacto texto={e.contacto} />
-    </>
+    </TransicionPagina>
   );
 }
 

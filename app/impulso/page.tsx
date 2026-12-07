@@ -13,6 +13,7 @@ import { Parrafo, Parrafos, SoloDev } from "@/components/sitio/texto-rico";
 import { encabezado, formacion, paginaProyecto2020, presentacion, proyectos, publicaciones } from "@/content/impulso";
 import { contacto } from "@/content/nosotros";
 import { metadatosPagina } from "@/lib/metadatos";
+import { TransicionPagina } from "@/components/sitio/transicion-pagina";
 
 export const metadata: Metadata = metadatosPagina({
   titulo: "Impulso",
@@ -23,7 +24,7 @@ export const metadata: Metadata = metadatosPagina({
 
 export default function Impulso() {
   return (
-    <>
+    <TransicionPagina>
       {/* TODO(Angel): jerarquía antigua en bajada y presentación (texto literal de /impulso/). */}
       <EncabezadoPagina titulo={encabezado.titulo} bajada={encabezado.bajada} />
 
@@ -88,6 +89,6 @@ export default function Impulso() {
       </SoloDev>
 
       <CierreContacto texto={contacto.texto} />
-    </>
+    </TransicionPagina>
   );
 }

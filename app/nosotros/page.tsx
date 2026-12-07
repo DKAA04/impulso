@@ -12,6 +12,7 @@ import { SeccionTitulada } from "@/components/sitio/seccion-titulada";
 import { MarcaPendiente, Parrafos, SoloDev } from "@/components/sitio/texto-rico";
 import { contacto, ejesTransversales, equipoDirectivo2022, historia, misionVision, organizacion, principios, titulo } from "@/content/nosotros";
 import { metadatosPagina } from "@/lib/metadatos";
+import { TransicionPagina } from "@/components/sitio/transicion-pagina";
 
 export const metadata: Metadata = metadatosPagina({
   titulo: "Nosotros",
@@ -22,7 +23,7 @@ export const metadata: Metadata = metadatosPagina({
 
 export default function Nosotros() {
   return (
-    <>
+    <TransicionPagina>
       <EncabezadoPagina titulo={titulo} />
 
       <Section tono="marfil" aria-labelledby="historia-titulo">
@@ -110,6 +111,6 @@ export default function Nosotros() {
       </SeccionTitulada>
 
       <CierreContacto texto={contacto.texto} />
-    </>
+    </TransicionPagina>
   );
 }

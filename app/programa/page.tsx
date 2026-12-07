@@ -13,6 +13,7 @@ import { Parrafo, Parrafos, SoloDev } from "@/components/sitio/texto-rico";
 import { apoyo, certificacion, cursoEscolares, modeloEducativo, programas, queHacemos } from "@/content/programa";
 import { cn } from "@/lib/utils";
 import { metadatosPagina } from "@/lib/metadatos";
+import { TransicionPagina } from "@/components/sitio/transicion-pagina";
 
 export const metadata: Metadata = metadatosPagina({
   titulo: "Programa",
@@ -24,7 +25,7 @@ export const metadata: Metadata = metadatosPagina({
 export default function Programa() {
   const { enlaces } = cursoEscolares;
   return (
-    <>
+    <TransicionPagina>
       <EncabezadoPagina titulo="Incuba School" bajada={queHacemos.titulo} />
 
       <SeccionTitulada titulo="Qué hacemos" id="que-hacemos">
@@ -117,6 +118,6 @@ export default function Programa() {
       )}
 
       <CierreContacto texto="Escríbenos a incubaschool@cidedidactica.org o por WhatsApp al (051) 992 008 397." />
-    </>
+    </TransicionPagina>
   );
 }

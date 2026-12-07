@@ -35,8 +35,8 @@ export function NavLinks({ className, enlaceClassName, onNavigate }: NavLinksPro
               onClick={onNavigate}
               aria-current={activo ? "page" : undefined}
               className={cn(
-                "font-heading font-bold text-blanco decoration-2 underline-offset-[0.35em] hover:underline",
-                activo && "underline decoration-mostaza",
+                // Subrayado animado; el activo queda en mostaza (sobre azul noche).
+                "subrayado font-heading font-bold text-blanco",
                 enlaceClassName,
               )}
             >

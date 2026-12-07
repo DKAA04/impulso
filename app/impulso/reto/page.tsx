@@ -16,6 +16,7 @@ import { ediciones } from "@/content/ediciones";
 import { cifras, contacto, edicionDestacada2024, edicionesPasadas, encabezado, porQueParticipar, queEs } from "@/content/reto";
 import { ordinalEdicion } from "@/lib/ediciones";
 import { metadatosPagina } from "@/lib/metadatos";
+import { TransicionPagina } from "@/components/sitio/transicion-pagina";
 
 export const metadata: Metadata = metadatosPagina({
   titulo: "Reto Impulso",
@@ -28,7 +29,7 @@ const migas = [{ etiqueta: "Impulso", href: "/impulso/" }];
 
 export default function Reto() {
   return (
-    <>
+    <TransicionPagina>
       <EncabezadoPagina titulo={encabezado.titulo} bajada={encabezado.bajada} migas={migas} />
 
       <Section tono="marfil" aria-labelledby="que-es-titulo">
@@ -99,6 +100,6 @@ export default function Reto() {
       </SeccionTitulada>
 
       <CierreContacto texto={contacto.texto} />
-    </>
+    </TransicionPagina>
   );
 }

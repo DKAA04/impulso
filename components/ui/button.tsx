@@ -3,7 +3,7 @@ import { cva, type VariantProps } from "class-variance-authority"
 import { cn } from "@/lib/utils"
 
 const buttonVariants = cva(
-  "group/button inline-flex shrink-0 items-center justify-center rounded-lg border border-transparent bg-clip-padding text-sm font-medium whitespace-nowrap transition-colors select-none active:not-aria-[haspopup]:translate-y-px disabled:pointer-events-none disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-3 aria-invalid:ring-destructive/20 dark:aria-invalid:border-destructive/50 dark:aria-invalid:ring-destructive/40 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+  "group/button inline-flex shrink-0 items-center justify-center rounded-lg border border-transparent bg-clip-padding text-sm font-medium whitespace-nowrap transition-[color,background-color,border-color,transform] duration-200 ease-out select-none active:not-aria-[haspopup]:translate-y-px disabled:pointer-events-none disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-3 aria-invalid:ring-destructive/20 dark:aria-invalid:border-destructive/50 dark:aria-invalid:ring-destructive/40 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
   {
     variants: {
       variant: {
@@ -19,8 +19,8 @@ const buttonVariants = cva(
         link: "text-primary underline-offset-4 hover:underline",
         // Variantes del sitio. cta: única forma permitida de mostaza en un botón
         // (relleno mostaza + texto noche, 6.57:1); vale sobre cualquier superficie.
-        cta: "rounded-full bg-mostaza font-bold text-noche hover:bg-[#e8b51f]",
-        primario: "rounded-full bg-noche font-bold text-blanco hover:bg-[#22385a]",
+        cta: "rounded-full bg-mostaza font-bold text-noche hover:-translate-y-px hover:bg-[#e8b51f]",
+        primario: "rounded-full bg-noche font-bold text-blanco hover:-translate-y-px hover:bg-[#22385a]",
         contorno:
           "rounded-full border-current font-bold text-[color:var(--superficie-titulo)] hover:bg-[color:var(--superficie-filete)]",
       },

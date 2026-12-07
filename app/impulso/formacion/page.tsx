@@ -11,6 +11,7 @@ import { Tarjeta } from "@/components/sitio/tarjeta";
 import { SoloDev } from "@/components/sitio/texto-rico";
 import { contacto, eventosAcademicos2022, titulo, webinars2020 } from "@/content/formacion";
 import { metadatosPagina } from "@/lib/metadatos";
+import { TransicionPagina } from "@/components/sitio/transicion-pagina";
 
 export const metadata: Metadata = metadatosPagina({
   titulo: "Formación",
@@ -23,7 +24,7 @@ const migas = [{ etiqueta: "Impulso", href: "/impulso/" }];
 
 export default function Formacion() {
   return (
-    <>
+    <TransicionPagina>
       <EncabezadoPagina titulo={titulo} migas={migas} />
 
       <Section tono="marfil" aria-labelledby="webinars-titulo">
@@ -64,6 +65,6 @@ export default function Formacion() {
       </SoloDev>
 
       <CierreContacto texto={contacto.texto} />
-    </>
+    </TransicionPagina>
   );
 }

@@ -15,6 +15,7 @@ import { proyectos } from "@/content/impulso";
 import { queHacemos } from "@/content/programa";
 import { contacto } from "@/content/site";
 import { metadatosPagina } from "@/lib/metadatos";
+import { TransicionPagina } from "@/components/sitio/transicion-pagina";
 
 export const metadata: Metadata = metadatosPagina({
   titulo: "Incuba School · Innovación y emprendimiento escolar",
@@ -28,7 +29,7 @@ const [reto, red] = [proyectos.tarjetas[0], proyectos.tarjetas[1]];
 
 export default function Inicio() {
   return (
-    <>
+    <TransicionPagina>
       <HeroInicio />
 
       {/* Qué es Incuba School (texto de /incuba-school/) */}
@@ -90,6 +91,6 @@ export default function Inicio() {
       <CierreContacto
         texto={`Escríbenos por WhatsApp al ${contacto.whatsapp.numero} o a ${contacto.correos[1].direccion}.`}
       />
-    </>
+    </TransicionPagina>
   );
 }

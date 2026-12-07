@@ -25,7 +25,7 @@ export function EncabezadoPagina({ titulo, bajada, migas, aside }: EncabezadoPag
             <ol className="flex flex-wrap items-center gap-x-2 text-small text-suave">
               {migas.map((m) => (
                 <li key={m.href} className="flex items-center gap-2">
-                  <Link href={m.href} className="underline-offset-[0.25em] hover:underline">
+                  <Link href={m.href} className="subrayado">
                     {m.etiqueta}
                   </Link>
                   <span aria-hidden>/</span>

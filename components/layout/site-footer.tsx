@@ -5,7 +5,7 @@ import { Container } from "@/components/layout/container";
 import { CtaLink } from "@/components/layout/cta-link";
 import { contacto, navegacion, redes } from "@/content/site";
 
-const enlace = "underline-offset-[0.25em] hover:underline";
+const enlace = "subrayado";
 const tituloColumna = "font-heading text-body font-bold text-blanco";
 
 export function SiteFooter() {

@@ -8,6 +8,7 @@ import { EncabezadoPagina } from "@/components/sitio/encabezado-pagina";
 import { Enlace } from "@/components/sitio/enlace";
 import { contacto, redes } from "@/content/site";
 import { metadatosPagina } from "@/lib/metadatos";
+import { TransicionPagina } from "@/components/sitio/transicion-pagina";
 
 export const metadata: Metadata = metadatosPagina({
   titulo: "Contacto",
@@ -20,7 +21,7 @@ export const metadata: Metadata = metadatosPagina({
 // TODO(Angel): ¿formulario con Formspree/Getform o mailto:? (BRIEF.md §4)
 export default function Contacto() {
   return (
-    <>
+    <TransicionPagina>
       <EncabezadoPagina titulo="Contacto" bajada="Escríbenos por WhatsApp o por correo." />
 
       <Section tono="marfil" aria-label="Medios de contacto">
@@ -44,7 +45,7 @@ export default function Contacto() {
                     <p className="text-small text-suave">{c.para}</p>
                     <a
                       href={`mailto:${c.direccion}`}
-                      className="mt-1 inline-block font-heading text-[1.25rem] font-extrabold break-all text-noche underline-offset-[0.25em] hover:underline"
+                      className="subrayado mt-1 inline-block font-heading text-[1.25rem] font-extrabold break-all text-noche"
                     >
                       {c.direccion}
                     </a>
@@ -68,7 +69,7 @@ export default function Contacto() {
                 <ul className="mt-4 space-y-3">
                   {enlaces.map((r) => (
                     <li key={r.href}>
-                      <Enlace href={r.href} className="text-lead underline-offset-[0.25em] hover:underline">
+                      <Enlace href={r.href} className="subrayado text-lead">
                         {r.etiqueta}
                         <span className="sr-only"> de {grupo}</span>
                       </Enlace>
@@ -80,6 +81,6 @@ export default function Contacto() {
           </div>
         </Container>
       </Section>
-    </>
+    </TransicionPagina>
   );
 }

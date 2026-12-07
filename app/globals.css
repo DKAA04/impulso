@@ -154,6 +154,7 @@
     @apply font-sans;
     -webkit-text-size-adjust: 100%;
     scroll-padding-top: 5rem;
+    scroll-behavior: smooth;
   }
   body {
     @apply bg-background text-body text-foreground antialiased;
@@ -182,6 +183,152 @@
     text-underline-offset: 0.2em;
     text-decoration-thickness: 1px;
   }
+}
+
+/* ── Movimiento ──────────────────────────────────────────────────────────────
+   Un único lenguaje para todo el sitio: salidas rápidas, entradas suaves,
+   curva "ease-out" larga. Solo responde a acciones (hover, navegar, abrir el
+   menú); el único movimiento no pedido es la intro del hero. */
+:root {
+  --ease-suave: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-entrada: cubic-bezier(0.55, 0, 0.75, 0.2);
+  --dur-rapida: 180ms;
+  --dur-media: 280ms;
+  --dur-lenta: 600ms;
+}
+
+/* Transición entre páginas (React <ViewTransition>, components/sitio/transicion-pagina.tsx).
+   Solo se anima el contenido de la página; el resto (header, footer, fondo) no. */
+::view-transition {
+  pointer-events: none; /* los clics durante la transición no se pierden */
+}
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+}
+::view-transition-group(cabecera-sitio) {
+  animation: none;
+  z-index: 100; /* el header queda por encima del contenido que se mueve */
+}
+::view-transition-old(cabecera-sitio) {
+  display: none;
+}
+::view-transition-new(cabecera-sitio) {
+  animation: none;
+}
+::view-transition-old(.pagina-sale) {
+  animation: 160ms var(--ease-entrada) both pagina-desvanecer;
+}
+::view-transition-new(.pagina-entra) {
+  animation:
+    260ms var(--ease-suave) 90ms both pagina-aparecer,
+    520ms var(--ease-suave) 60ms both pagina-ascender;
+}
+@keyframes pagina-desvanecer {
+  to {
+    opacity: 0;
+  }
+}
+@keyframes pagina-aparecer {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes pagina-ascender {
+  from {
+    transform: translateY(12px);
+  }
+}
+
+/* Subrayado que crece de izquierda a derecha (menú, pie, migas, enlaces sueltos). */
+.subrayado {
+  background-image: linear-gradient(var(--subrayado-color, currentColor), var(--subrayado-color, currentColor));
+  background-repeat: no-repeat;
+  background-position: 0 100%;
+  background-size: 0% 2px;
+  padding-bottom: 2px;
+  text-decoration: none;
+  transition: background-size var(--dur-media) var(--ease-suave);
+}
+.subrayado:hover,
+.subrayado:focus-visible,
+.subrayado[aria-current="page"] {
+  background-size: 100% 2px;
+}
+.subrayado[aria-current="page"] {
+  --subrayado-color: var(--color-mostaza); /* solo se usa sobre azul noche */
+}
+
+/* Enlaces de texto: transición de color y grosor del subrayado. En @layer base
+   para que las utilidades (transition-colors de los botones) sigan mandando. */
+@layer base {
+  a {
+    transition:
+      color var(--dur-rapida) ease-out,
+      text-decoration-color var(--dur-rapida) ease-out,
+      text-decoration-thickness var(--dur-rapida) ease-out;
+  }
+}
+
+/* Menú móvil (components/layout/mobile-nav.tsx). El estado lo da
+   [data-abierto] en el contenedor; cerrado, el panel es inert e invisible. */
+.menu-panel,
+.menu-velo {
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity var(--dur-rapida) ease-in,
+    transform var(--dur-media) var(--ease-entrada),
+    visibility 0s linear var(--dur-media);
+}
+.menu-panel {
+  transform: translateY(-8px);
+}
+[data-abierto] .menu-panel,
+[data-abierto] .menu-velo {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  transition:
+    opacity var(--dur-media) var(--ease-suave),
+    transform 420ms var(--ease-suave),
+    visibility 0s;
+}
+/* Enlaces: entran escalonados al abrir; al cerrar se van todos a la vez. */
+.menu-lista > li,
+.menu-cta {
+  opacity: 0;
+  transform: translateY(6px);
+  transition:
+    opacity var(--dur-rapida) ease-in,
+    transform var(--dur-rapida) ease-in;
+}
+[data-abierto] .menu-lista > li,
+[data-abierto] .menu-cta {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity var(--dur-media) var(--ease-suave),
+    transform 460ms var(--ease-suave);
+}
+.menu-lista > li {
+  padding-block: 0.5rem;
+}
+[data-abierto] .menu-lista > li:nth-child(1) { transition-delay: 40ms; }
+[data-abierto] .menu-lista > li:nth-child(2) { transition-delay: 75ms; }
+[data-abierto] .menu-lista > li:nth-child(3) { transition-delay: 110ms; }
+[data-abierto] .menu-lista > li:nth-child(4) { transition-delay: 145ms; }
+[data-abierto] .menu-lista > li:nth-child(5) { transition-delay: 180ms; }
+[data-abierto] .menu-cta { transition-delay: 220ms; }
+/* Icono menú ↔ cerrar: se cruzan con un giro corto. */
+.menu-icono {
+  transition:
+    opacity var(--dur-rapida) ease-out,
+    transform var(--dur-media) var(--ease-suave);
+}
+.menu-icono[data-visible="false"] {
+  opacity: 0;
+  transform: rotate(-90deg) scale(0.6);
 }
 
 /* ── Marcas de desarrollo (components/sitio/texto-rico.tsx) ─────────────────
@@ -255,6 +402,12 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(*),
+  ::view-transition-new(*),
+  ::view-transition-group(*) {
+    animation-duration: 0s !important;
+    animation-delay: 0s !important;
+  }
   *,
   *::before,
   *::after {

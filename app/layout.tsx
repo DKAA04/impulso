@@ -49,6 +49,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="es"
+      // Scroll suave solo para anclas; Next lo desactiva al cambiar de ruta.
+      data-scroll-behavior="smooth"
       className={`${redHatDisplay.variable} ${atkinson.variable} ${digitos.variable}`}
     >
       <body className="flex min-h-dvh flex-col">
