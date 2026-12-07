@@ -31,7 +31,6 @@ export function HeroInicio() {
       theme="dark"
       themeToggle={false}
       showNav={false}
-      loadFonts={false}
       headingFont="var(--font-red-hat-display), system-ui, sans-serif"
       accentFont="var(--font-red-hat-display), system-ui, sans-serif"
       bodyFont="var(--font-digitos), var(--font-atkinson), system-ui, sans-serif"

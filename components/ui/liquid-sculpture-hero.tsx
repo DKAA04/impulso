@@ -1060,8 +1060,6 @@ export interface SculptureHeroProps {
   headingFont?: string
   accentFont?: string
   bodyFont?: string
-  /** Load the default Google Fonts (Geist + Instrument Serif, both OFL). */
-  loadFonts?: boolean
 
   /** 1 = default size for the breakpoint. */
   sculptureScale?: number
@@ -1108,36 +1106,31 @@ export interface SculptureHeroProps {
   style?: React.CSSProperties
 }
 
+// Sin contenido de demo: imagen, textos y enlaces llegan siempre por props.
 const DEFAULTS = {
-  src: "https://cdn.21st.dev/assets/mirror/ae/ae8c3de9003460e59182e950ccd345f68f27f9d0e4808b64c92c962a4eca7120.webp",
-  darkSrc: "https://cdn.21st.dev/assets/mirror/a1/a1fa387b6e417b26a25f317559c87cce4d241c1052c52a2b3bc2966b2aaf9b65.webp",
-  mobileSrc: "https://cdn.21st.dev/assets/mirror/b0/b0c8d8e5d64b8cec906a3b390e3dc7c9a5af08334bf0632873c601782cb4bc46.webp",
-  mobileDarkSrc: "https://cdn.21st.dev/assets/mirror/9a/9a82cb59be1bfde59855b79d7a565e487155a89f4d52eac74dcc10e267b2b6d1.webp",
-  imageAlt: "Abstract sculpture of interwoven metallic filaments and particles",
-  imageBackground: "#EAE9E7",
+  src: "",
+  darkSrc: "",
+  mobileSrc: "",
+  mobileDarkSrc: "",
+  imageAlt: "",
   brand: "",
-  navLinks: [
-    { label: "Work", href: "#" },
-    { label: "Studio", href: "#" },
-    { label: "Approach", href: "#" },
-    { label: "Journal", href: "#" },
-  ],
-  navCta: { label: "Contact", href: "#" },
-  eyebrow: "Independent studio — Est. 2019",
-  headline: "Form that\nanswers back.",
-  headlineAccent: "answers back.",
-  body: "We shape products, identities and spaces with the precision of engineering and the patience of craft — work that holds up under attention.",
-  primaryCta: { label: "Start a project", href: "#" },
-  secondaryCta: { label: "Selected work", href: "#" },
-  hint: "Move across the form",
-  hintTouch: "Touch the form",
+  navLinks: [] as SculptureHeroLink[],
+  navCta: { label: "", href: "" } as SculptureHeroLink,
+  eyebrow: "",
+  headline: "",
+  headlineAccent: "",
+  body: "",
+  primaryCta: { label: "", href: "" } as SculptureHeroLink,
+  secondaryCta: { label: "", href: "" } as SculptureHeroLink,
+  hint: "",
+  hintTouch: "",
   background: "#EBE9E5",
   darkBackground: "#111110",
   textColor: "#151514",
   accentColor: "#151514",
-  headingFont: "'Geist', 'Helvetica Neue', Arial, sans-serif",
-  accentFont: "'Instrument Serif', 'Times New Roman', serif",
-  bodyFont: "'Geist', 'Helvetica Neue', Arial, sans-serif",
+  headingFont: "system-ui, sans-serif",
+  accentFont: "system-ui, sans-serif",
+  bodyFont: "system-ui, sans-serif",
 }
 
 /* ────────────────────────────────────────────────────────────────────
@@ -1285,20 +1278,6 @@ const Arrow = () => (
    Component
    ──────────────────────────────────────────────────────────────────── */
 
-let fontsInjected = false
-function injectFonts() {
-  if (fontsInjected || typeof document === "undefined") return
-  fontsInjected = true
-  const id = "sh-fonts"
-  if (document.getElementById(id)) return
-  const l = document.createElement("link")
-  l.id = id
-  l.rel = "stylesheet"
-  l.href =
-    "https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap"
-  document.head.appendChild(l)
-}
-
 function renderHeadline(text: string, accent: string) {
   const lines = text.split("\n")
   return lines.map((line, li) => {
@@ -1353,7 +1332,6 @@ export default function SculptureHero(props: SculptureHeroProps) {
     headingFont = DEFAULTS.headingFont,
     accentFont = DEFAULTS.accentFont,
     bodyFont = DEFAULTS.bodyFont,
-    loadFonts = true,
     sculptureScale = 1,
     mobileSculptureScale = 1,
     sculptureX = 0,
@@ -1453,10 +1431,6 @@ export default function SculptureHero(props: SculptureHeroProps) {
   React.useLayoutEffect(() => {
     optsRef.current = engineOpts
   })
-
-  React.useEffect(() => {
-    if (loadFonts) injectFonts()
-  }, [loadFonts])
 
   const relayout = React.useCallback(() => {
     const root = rootRef.current
@@ -1596,7 +1570,7 @@ export default function SculptureHero(props: SculptureHeroProps) {
   React.useEffect(() => {
     const root = rootRef.current
     const engine = engineRef.current
-    if (!root) return
+    if (!root || !activeSrc) return
     let cancelled = false
     const image = new Image()
     image.crossOrigin = "anonymous"
@@ -1668,12 +1642,12 @@ export default function SculptureHero(props: SculptureHeroProps) {
       ) : null}
       <div ref={stageRef} className="sh-stage" aria-hidden="true">
         {/* eslint-disable-next-line @next/next/no-img-element -- static fallback positioned by relayout(); the WebGL engine samples the same file */}
-        <img ref={imgRef} className="sh-fallback" src={activeSrc} alt="" crossOrigin="anonymous" draggable={false} />
+        <img ref={imgRef} className="sh-fallback" src={activeSrc || undefined} alt="" crossOrigin="anonymous" draggable={false} />
       </div>
       <span style={{ position: "absolute", width: 1, height: 1, overflow: "hidden", clip: "rect(0 0 0 0)" }}>{imageAlt}</span>
 
       {showNav && (
-        <nav ref={navRef} className="sh-nav" aria-label="Primary">
+        <nav ref={navRef} className="sh-nav" aria-label="Principal">
           {brand ? (
             <a className="sh-brand" href="#">
               {brand}
@@ -1694,7 +1668,7 @@ export default function SculptureHero(props: SculptureHeroProps) {
                 <button
                   type="button"
                   className="sh-theme"
-                  aria-label={mode === "dark" ? "Switch to light theme" : "Switch to dark theme"}
+                  aria-label={mode === "dark" ? "Cambiar a tema claro" : "Cambiar a tema oscuro"}
                   onClick={() => setMode((m) => (m === "dark" ? "light" : "dark"))}
                 >
                   {mode === "dark" ? <SunIcon /> : <MoonIcon />}
