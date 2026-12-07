@@ -1,26 +1,237 @@
 @import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@custom-variant dark (&:is(.dark *));
+
+/* ───────────────────────── Tokens de Incuba School ─────────────────────────
+   Paleta (docs/BRIEF.md §3). Contrastes WCAG:
+   mostaza/noche 6.57 ✓ · mostaza/carbón 6.42 ✓ · noche/marfil 13.67 ✓
+   carbón/marfil 13.35 ✓ · blanco/noche 14.90 ✓ · carbon-suave/marfil 7.7 ✓
+   ✗ mostaza/marfil 2.08 · ✗ mostaza/blanco 2.27
+   REGLA: la mostaza NUNCA es texto, icono ni borde informativo sobre marfil o
+   blanco. Solo relleno (botón CTA con texto noche) o texto sobre noche/carbón.
+   ───────────────────────────────────────────────────────────────────────── */
+@theme {
+  --color-mostaza: #d9a408;
+  --color-noche: #18283d;
+  --color-marfil: #f8f5ed;
+  --color-carbon: #292929;
+  --color-carbon-suave: #4d4d4d;
+  --color-blanco: #ffffff;
+
+  /* Escala tipográfica fluida (titulares grandes, interlínea ajustada) */
+  --text-display: clamp(2.75rem, 1.6rem + 5.6vw, 6rem);
+  --text-display--line-height: 0.95;
+  --text-display--letter-spacing: -0.03em;
+  --text-h1: clamp(2.25rem, 1.5rem + 3.6vw, 4.25rem);
+  --text-h1--line-height: 1;
+  --text-h1--letter-spacing: -0.025em;
+  --text-h2: clamp(1.875rem, 1.4rem + 2.2vw, 3rem);
+  --text-h2--line-height: 1.05;
+  --text-h2--letter-spacing: -0.02em;
+  --text-h3: clamp(1.375rem, 1.2rem + 0.8vw, 1.75rem);
+  --text-h3--line-height: 1.15;
+  --text-h3--letter-spacing: -0.01em;
+  --text-lead: clamp(1.1875rem, 1.1rem + 0.4vw, 1.375rem);
+  --text-lead--line-height: 1.5;
+  --text-body: 1.125rem;
+  --text-body--line-height: 1.6;
+  --text-small: 0.9375rem;
+  --text-small--line-height: 1.5;
+
+  /* Espaciado: secciones y márgenes laterales */
+  --spacing-section: clamp(4rem, 2.5rem + 7vw, 8rem);
+  --spacing-gutter: clamp(1.25rem, 0.5rem + 3vw, 3rem);
+  --container-page: 78rem;
+  --container-prose: 40rem;
 }
 
 @theme inline {
+  /* Cuerpo: dígitos en Red Hat Text (Atkinson trae el cero con barra sin
+     forma de desactivarlo), el resto en Atkinson Hyperlegible Next. */
+  --font-sans: var(--font-digitos), var(--font-atkinson), ui-sans-serif, system-ui, sans-serif;
+  --font-heading: var(--font-red-hat-display), ui-sans-serif, system-ui, sans-serif;
+
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+/* Variables de shadcn mapeadas a la paleta (sin modo oscuro: el sitio
+   alterna superficies, no temas). */
+:root {
+  --background: var(--color-marfil);
+  --foreground: var(--color-carbon);
+  --card: var(--color-blanco);
+  --card-foreground: var(--color-carbon);
+  --popover: var(--color-blanco);
+  --popover-foreground: var(--color-carbon);
+  --primary: var(--color-noche);
+  --primary-foreground: var(--color-blanco);
+  --secondary: var(--color-blanco);
+  --secondary-foreground: var(--color-noche);
+  --muted: #efeadd;
+  --muted-foreground: var(--color-carbon-suave);
+  --accent: #efeadd;
+  --accent-foreground: var(--color-noche);
+  --destructive: #b42318;
+  --border: rgb(24 40 61 / 0.16);
+  --input: rgb(24 40 61 / 0.32);
+  --ring: var(--color-noche);
+  --radius: 0.75rem;
+
+  /* Superficie actual (las secciones la sobrescriben) */
+  --superficie-texto: var(--color-carbon);
+  --superficie-titulo: var(--color-noche);
+  --superficie-suave: var(--color-carbon-suave);
+  --superficie-filete: rgb(24 40 61 / 0.16);
+  --superficie-foco: var(--color-noche);
+}
+
+.tono-noche {
+  --superficie-texto: var(--color-blanco);
+  --superficie-titulo: var(--color-blanco);
+  --superficie-suave: rgb(255 255 255 / 0.8); /* ≈10:1 sobre noche */
+  --superficie-filete: rgb(255 255 255 / 0.16);
+  --superficie-foco: var(--color-mostaza); /* 6.57:1 sobre noche */
+  --border: rgb(255 255 255 / 0.16);
+  background-color: var(--color-noche);
+  color: var(--superficie-texto);
+}
+
+.tono-marfil,
+.tono-blanco {
+  --superficie-texto: var(--color-carbon);
+  --superficie-titulo: var(--color-noche);
+  --superficie-suave: var(--color-carbon-suave);
+  --superficie-filete: rgb(24 40 61 / 0.16);
+  --superficie-foco: var(--color-noche);
+  color: var(--superficie-texto);
+}
+.tono-marfil {
+  background-color: var(--color-marfil);
+}
+.tono-blanco {
+  background-color: var(--color-blanco);
+}
+
+@utility text-suave {
+  color: var(--superficie-suave);
+}
+@utility text-titulo {
+  color: var(--superficie-titulo);
+}
+@utility border-filete {
+  border-color: var(--superficie-filete);
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  html {
+    @apply font-sans;
+    -webkit-text-size-adjust: 100%;
+    scroll-padding-top: 5rem;
+  }
+  body {
+    @apply bg-background text-body text-foreground antialiased;
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-heading);
+    color: var(--superficie-titulo);
+    font-weight: 800;
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  :focus-visible {
+    outline: 3px solid var(--superficie-foco);
+    outline-offset: 3px;
+  }
+  ::selection {
+    background-color: var(--color-mostaza);
+    color: var(--color-noche);
+  }
+  a {
+    text-underline-offset: 0.2em;
+    text-decoration-thickness: 1px;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* ── Hero de la portada (components/ui/liquid-sculpture-hero.tsx) ──────────
+   Ajusta el estilo del componente a la marca sin tocar su CSS interno. */
+.hero-incuba .sh-h1 {
+  color: inherit;
+  font-weight: 900;
+  letter-spacing: -0.035em;
+}
+.hero-incuba .sh-btn {
+  background: var(--color-mostaza);
+  color: var(--color-noche);
+  font-weight: 700;
+}
+.hero-incuba .sh-btn:hover {
+  background: #e8b51f;
+}
+.hero-incuba .sh-txt {
+  font-weight: 700;
+}
+.hero-incuba .sh-btn svg,
+.hero-incuba .sh-txt svg {
+  display: none;
+}
+.hero-incuba .sh-hint {
+  text-transform: none;
+  letter-spacing: 0;
+  font-size: 0.875rem;
+  opacity: 0.85;
+  transform: translate(-50%, 0.75rem); /* un poco más abajo: que no pise la base del foco */
+}
+.hero-incuba[data-gl="off"] .sh-hint {
+  display: none; /* sin WebGL no hay nada que tocar */
+}
+.hero-incuba .sh-credit {
+  font-size: 0.75rem;
+  opacity: 0.8;
+}
+.hero-incuba.sh-root a:focus-visible {
+  outline: 3px solid var(--color-mostaza);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }
