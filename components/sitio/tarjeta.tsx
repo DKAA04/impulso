@@ -28,7 +28,7 @@ export function Tarjeta({ titulo, href, etiquetaEnlace, imagen, antetitulo, chil
     <article
       className={cn(
         "group/tarjeta relative flex flex-col overflow-hidden rounded-xl border border-[rgb(24_40_61_/_0.16)] bg-blanco text-carbon",
-        href && "transition-[border-color,box-shadow] duration-300 ease-out hover:border-noche hover:shadow-[0_1px_0_0_var(--color-noche)] has-[a:focus-visible]:outline-[3px] has-[a:focus-visible]:outline-offset-[3px] has-[a:focus-visible]:outline-[color:var(--superficie-foco)] has-[a:focus-visible]:outline-solid",
+        href && "transition-[border-color,box-shadow,transform] duration-[420ms] ease-[var(--ease-suave)] hover:-translate-y-1 hover:border-noche hover:shadow-[0_18px_40px_-18px_rgb(24_40_61_/_0.45)] has-[a:focus-visible]:outline-[3px] has-[a:focus-visible]:outline-offset-[3px] has-[a:focus-visible]:outline-[color:var(--superficie-foco)] has-[a:focus-visible]:outline-solid",
         className,
       )}
     >
@@ -40,7 +40,7 @@ export function Tarjeta({ titulo, href, etiquetaEnlace, imagen, antetitulo, chil
             decorativa
             className={cn(
               "aspect-[4/3] w-full object-cover",
-              href && "transition-transform duration-[var(--dur-lenta)] ease-[var(--ease-suave)] group-hover/tarjeta:scale-[1.03]",
+              href && "transition-transform duration-[var(--dur-lenta)] ease-[var(--ease-suave)] group-hover/tarjeta:scale-[1.06]",
             )}
           />
         </div>

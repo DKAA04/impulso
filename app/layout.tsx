@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Atkinson_Hyperlegible_Next, Red_Hat_Display } from "next/font/google";
 import localFont from "next/font/local";
 
+import { ProgresoNavegacion } from "@/components/layout/progreso-navegacion";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/layout/site-header";
 import { INDEXABLE, NOMBRE_SITIO, SITIO_URL } from "@/content/site";
@@ -60,6 +61,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         >
           Saltar al contenido
         </a>
+        <ProgresoNavegacion />
         <SiteHeader />
         <main id="contenido" tabIndex={-1} className="flex-1 outline-none">
           {children}

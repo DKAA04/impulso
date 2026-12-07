@@ -157,7 +157,10 @@
     scroll-behavior: smooth;
   }
   body {
-    @apply bg-background text-body text-foreground antialiased;
+    @apply text-body text-foreground antialiased;
+    /* Azul noche: lo que asoma bajo el header durante la transición de página
+       (y bajo el contenido en páginas cortas) se funde con header y pie. */
+    background-color: var(--color-noche);
   }
   h1,
   h2,
@@ -216,17 +219,20 @@
 ::view-transition-new(cabecera-sitio) {
   animation: none;
 }
+/* Sale: sube y se desvanece rápido. Entra: sube desde abajo con una curva larga.
+   Lo bastante amplio para notarse (48 px, ~0,6 s) sin marear. */
 ::view-transition-old(.pagina-sale) {
-  animation: 160ms var(--ease-entrada) both pagina-desvanecer;
+  animation: 240ms var(--ease-entrada) both pagina-salir;
 }
 ::view-transition-new(.pagina-entra) {
   animation:
-    260ms var(--ease-suave) 90ms both pagina-aparecer,
-    520ms var(--ease-suave) 60ms both pagina-ascender;
+    380ms var(--ease-suave) 120ms both pagina-aparecer,
+    680ms var(--ease-suave) 80ms both pagina-ascender;
 }
-@keyframes pagina-desvanecer {
+@keyframes pagina-salir {
   to {
     opacity: 0;
+    transform: translateY(-24px) scale(0.985);
   }
 }
 @keyframes pagina-aparecer {
@@ -236,8 +242,98 @@
 }
 @keyframes pagina-ascender {
   from {
-    transform: translateY(12px);
+    transform: translateY(48px);
   }
+}
+/* Respaldo sin View Transitions (components/layout/progreso-navegacion.tsx). */
+.entrada-respaldo {
+  animation:
+    380ms var(--ease-suave) both pagina-aparecer,
+    680ms var(--ease-suave) both pagina-ascender;
+}
+
+/* Barra de progreso de navegación: mostaza, arriba del todo, sobre el header. */
+.progreso-navegacion {
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: 70;
+  height: 3px;
+  background: var(--color-mostaza);
+  transform-origin: 0 50%;
+  transform: scaleX(0);
+  opacity: 0;
+  pointer-events: none;
+  view-transition-name: progreso-navegacion; /* queda fuera de la animación de página */
+}
+.progreso-navegacion[data-estado="cargando"] {
+  opacity: 1;
+  transform: scaleX(0.75);
+  transition:
+    transform 1.6s var(--ease-suave),
+    opacity 80ms linear;
+}
+.progreso-navegacion[data-estado="completo"] {
+  opacity: 0;
+  transform: scaleX(1);
+  transition:
+    transform 220ms ease-out,
+    opacity 260ms ease-out 180ms;
+}
+::view-transition-group(progreso-navegacion) {
+  animation: none;
+  z-index: 110;
+}
+
+/* Menú de escritorio: píldora que sigue al ratón + raya mostaza del activo. */
+.nav-enlace {
+  position: relative;
+  z-index: 1;
+  display: inline-block;
+  padding: 0.5rem 0.875rem;
+  border-radius: 999px;
+  transition: color var(--dur-rapida) ease-out;
+}
+.nav-enlace:hover,
+.nav-enlace:focus-visible {
+  color: var(--color-mostaza); /* mostaza sobre azul noche: 6,57:1 */
+}
+.nav-enlace::after {
+  content: "";
+  position: absolute;
+  left: 0.875rem;
+  right: 0.875rem;
+  bottom: 0.25rem;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--color-mostaza);
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  transition: transform var(--dur-media) var(--ease-suave);
+}
+.nav-enlace[aria-current="page"]::after {
+  transform: scaleX(1);
+}
+.nav-pildora {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  height: 2.5rem;
+  margin-top: -1.25rem;
+  border-radius: 999px;
+  background: rgb(255 255 255 / 0.1);
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.12);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--dur-media) ease-out;
+}
+.nav-pildora[data-visible] {
+  opacity: 1;
+}
+.nav-pildora[data-visible][data-colocado] {
+  transition:
+    opacity var(--dur-media) ease-out,
+    transform 420ms var(--ease-suave),
+    width 420ms var(--ease-suave);
 }
 
 /* Subrayado que crece de izquierda a derecha (menú, pie, migas, enlaces sueltos). */

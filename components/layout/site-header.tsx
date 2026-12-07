@@ -16,7 +16,7 @@ export function SiteHeader() {
         </Link>
 
         <nav aria-label="Principal" className="hidden lg:block">
-          <NavLinks className="flex items-center gap-8" />
+          <NavLinks indicador className="relative flex items-center gap-1" />
         </nav>
 
         <CtaLink tamano="sitio-sm" className="hidden lg:inline-flex" />
