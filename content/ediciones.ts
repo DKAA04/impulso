@@ -5,13 +5,13 @@
 // Fotos con estudiantes: en pendiente-consentimiento/ (no se usan). Solo se
 // nombra colegio y proyecto, nunca estudiantes.
 import type { IdAliado } from "./aliados";
-import type { ClaveImagen } from "./imagenes";
+import type { ClaveImagen, ClaveRespaldo } from "./imagenes";
 import { pendiente, type Enlace, type Fuente, type HitoCronograma, type Persona, type Texto, type Video } from "./tipos";
 
 export type SlugEdicion = "2020" | "2021" | "2022" | "2024";
 
 export type Finalista = { colegio: string; region: string; proyecto?: string };
-export type Ganador = { premio: string; colegio: string; proyecto: string; region: string; imagen?: ClaveImagen };
+export type Ganador = { premio: string; colegio: string; proyecto: string; region: string; respaldo?: ClaveRespaldo };
 
 export type Edicion = {
   slug: SlugEdicion;
@@ -22,14 +22,15 @@ export type Edicion = {
   fuentes: Fuente[];
   avisos?: Texto[];
   organizacion?: { texto: string; logos: ClaveImagen[] };
-  presentacion: { titulo: string; parrafos: Texto[]; imagen?: ClaveImagen };
+  presentacion: { titulo: string; parrafos: Texto[]; respaldo?: ClaveRespaldo };
   aspectosGenerales?: { titulo: string; parrafos: Texto[] };
   cronograma: {
     titulo: string;
     intro: Texto[];
     /** Transcrito de la imagen. El año va implícito (`anio` de la edición). */
     hitos: HitoCronograma[];
-    imagen: ClaveImagen;
+    /** Imagen original del cronograma (fuera de public/). */
+    respaldo: ClaveRespaldo;
     nota?: Texto;
   };
   inscripciones?: {
@@ -42,8 +43,8 @@ export type Edicion = {
   };
   aliados: { titulo: string; texto?: string; grupos: { rol?: string; ids: IdAliado[] }[] };
   videos?: { titulo: string; texto: string; videos: Video[] }[];
-  clasificados?: { texto: Texto; regiones?: { region: string; cantidad?: number }[]; imagen?: ClaveImagen };
-  finalistas?: { titulo: string; texto?: Texto; lista: Finalista[]; imagen?: ClaveImagen };
+  clasificados?: { texto: Texto; regiones?: { region: string; cantidad?: number }[]; respaldo?: ClaveRespaldo };
+  finalistas?: { titulo: string; texto?: Texto; lista: Finalista[]; respaldo?: ClaveRespaldo };
   ganadores: { titulo: string; texto: string; lista: Ganador[] } | null;
   equipo?: { titulo: string; texto: string; personas: Persona[] };
   /** Vacía hasta confirmar consentimiento (fotos con menores). */
@@ -82,7 +83,7 @@ const edicion2020: Edicion = {
     parrafos: [
       [
         "RETO IMPULSO es una competencia de emprendimiento e innovación escolar, dirigida a colegios públicos, privados y de administración mixta, de Lima y el interior del país. Durante esta primera edición,  participaron ",
-        pendiente("casi 400 estudiantes y docentes, de 53 colegios de 19 regiones", "Alcance 2020 en conflicto (CONTENT.md §3)."),
+        pendiente("casi 400 estudiantes y docentes, de 53 colegios de 19 regiones", "Alcance 2020 en conflicto (CONTENT.md §3).", "estudiantes y docentes de colegios de distintas regiones"),
         " del país.",
       ],
       // De la página de convocatoria (/reto-impulso-20201/).
@@ -91,7 +92,7 @@ const edicion2020: Edicion = {
       "Pueden participar en el concurso estudiantes de 4to a 5to de secundaria (IB, Bachillerato Alemán, Bachillerato Italiano). Los equipos están conformados por un mínimo de 3 estudiantes y 1 docente, y por un máximo de 5 estudiantes y 2 docentes. Los docentes podrán ser de cualquier especialidad.",
       [
         "Las inscripciones deberán ser realizadas por el o uno de los docentes responsables. Cada institución podrá presentar hasta 2 equipos. Las inscripciones estarán disponibles desde la publicación del presente reglamento hasta el ",
-        pendiente("15 de octubre (hasta las 11:59 PM)", "Fecha de inscripción 2020 en conflicto: 15 oct (página) vs 26 sep (avisos UGEL) (CONTENT.md §3)."),
+        pendiente("15 de octubre (hasta las 11:59 PM)", "Fecha de inscripción 2020 en conflicto: 15 oct (página) vs 26 sep (avisos UGEL) (CONTENT.md §3).", "cierre de inscripciones"),
         ".",
       ],
     ],
@@ -110,7 +111,7 @@ const edicion2020: Edicion = {
       { fecha: "07/11", evento: "Gran Final" },
       { fecha: "14/11", evento: "Reunión de coordinación con los ganadores" },
     ],
-    imagen: "reto/2020/cronograma",
+    respaldo: "reto/2020/cronograma",
   },
   inscripciones: {
     titulo: "Formulario de registro",
@@ -149,7 +150,7 @@ const edicion2020: Edicion = {
   clasificados: {
     texto: [
       "Luego de la primera fase, clasificaron ",
-      pendiente("30 colegios", "El mapa de clasificados por región suma 27, no 30."),
+      pendiente("30 colegios", "El mapa de clasificados por región suma 27, no 30.", "colegios"),
       " a la segunda etapa, de los cuales, solo 10 clasificaron a la fase final:",
     ],
     // Transcrito del mapa «¿De qué regiones provienen los clasificados a la segunda fase de Reto Impulso?».
@@ -171,7 +172,7 @@ const edicion2020: Edicion = {
       { region: "Moquegua", cantidad: 1 },
       { region: "Tacna", cantidad: 1 },
     ],
-    imagen: "reto/2020/clasificados-por-region",
+    respaldo: "reto/2020/clasificados-por-region",
   },
   finalistas: {
     titulo: "Finalistas",
@@ -195,10 +196,10 @@ const edicion2020: Edicion = {
     // Transcrito de las 4 tarjetas (2021/05/123653370…, 123435495…, 123546054…, 123712905…).
     // Los nombres de colegio van como en la tarjeta («Gagne»), aunque la lista de finalistas dice «Cagne».
     lista: [
-      { premio: "1er lugar", colegio: "General Cordova de Vilcashuaman", proyecto: "Lejía de ceniza y alcohol natural", region: "Ayacucho", imagen: "reto/2020/primer-lugar" },
-      { premio: "2do lugar", colegio: "IES Maria Asunción Galindo", proyecto: "Healthy Life", region: "Puno", imagen: "reto/2020/segundo-lugar" },
-      { premio: "3er lugar", colegio: "Colegio Robert Gagne", proyecto: "Easyorder", region: "Moquegua", imagen: "reto/2020/tercer-lugar" },
-      { premio: "Premio Ormiga", colegio: "Colegio San Juan", proyecto: "Perfume desinfectante Paraíso Sanqueño", region: "Piura", imagen: "reto/2020/premio-ormiga" },
+      { premio: "1er lugar", colegio: "General Cordova de Vilcashuaman", proyecto: "Lejía de ceniza y alcohol natural", region: "Ayacucho", respaldo: "reto/2020/primer-lugar" },
+      { premio: "2do lugar", colegio: "IES Maria Asunción Galindo", proyecto: "Healthy Life", region: "Puno", respaldo: "reto/2020/segundo-lugar" },
+      { premio: "3er lugar", colegio: "Colegio Robert Gagne", proyecto: "Easyorder", region: "Moquegua", respaldo: "reto/2020/tercer-lugar" },
+      { premio: "Premio Ormiga", colegio: "Colegio San Juan", proyecto: "Perfume desinfectante Paraíso Sanqueño", region: "Piura", respaldo: "reto/2020/premio-ormiga" },
     ],
   },
   // TODO(Angel): equipo organizador de 2020 (adultos). ¿Se publica en la página de la edición? Falta la foto de Dante (la URL original no descarga).
@@ -207,12 +208,12 @@ const edicion2020: Edicion = {
     texto:
       "Para que Reto Impulso sea gratuito y de alcance nacional, se requiere de mucho talento y entrega. Por eso es importante reconocer el esfuerzo de nuestro equipo, conformado por estudiantes y profesionales de diversas ramas del conocimiento. Conócelos:",
     personas: [
-      { nombre: "Daria Paula Cabezas Barreda", rol: "Comunicación Audiovisual – Toulouse Lautrec", imagen: "reto/2020/equipo/daria-cabezas" },
-      { nombre: "Renato Caballero Esteban", rol: "Administración y Finanzas – Universidad ESAN", imagen: "reto/2020/equipo/renato-caballero" },
-      { nombre: "Abril La Forgia Flórez", rol: "Administración – Universidad de Lima", imagen: "reto/2020/equipo/abril-la-forgia" },
+      { nombre: "Daria Paula Cabezas Barreda", rol: "Comunicación Audiovisual – Toulouse Lautrec", respaldo: "reto/2020/equipo/daria-cabezas" },
+      { nombre: "Renato Caballero Esteban", rol: "Administración y Finanzas – Universidad ESAN", respaldo: "reto/2020/equipo/renato-caballero" },
+      { nombre: "Abril La Forgia Flórez", rol: "Administración – Universidad de Lima", respaldo: "reto/2020/equipo/abril-la-forgia" },
       { nombre: "Dante León Saavedra", rol: "Economía y Negocios Internacionales – Universidad ESAN" },
-      { nombre: "Ximena Falckenheiner Cardenas", rol: "Derecho – Universidad Peruana de Ciencias Aplicadas", imagen: "reto/2020/equipo/ximena-falckenheiner" },
-      { nombre: "Claudia Llona Zapata", rol: "Administración y Marketing – Universidad ESAN", imagen: "reto/2020/equipo/claudia-llona" },
+      { nombre: "Ximena Falckenheiner Cardenas", rol: "Derecho – Universidad Peruana de Ciencias Aplicadas", respaldo: "reto/2020/equipo/ximena-falckenheiner" },
+      { nombre: "Claudia Llona Zapata", rol: "Administración y Marketing – Universidad ESAN", respaldo: "reto/2020/equipo/claudia-llona" },
     ],
   },
   galeria: [],
@@ -230,12 +231,12 @@ const edicion2021: Edicion = {
   fuentes: [{ url: "https://cidedidactica.org/impulso/reto/segunda-edicion/", modificada: "2022-05-16" }],
   presentacion: {
     titulo: "Presentación",
-    imagen: "reto/2021/presentacion",
+    respaldo: "reto/2021/presentacion",
     parrafos: [
       "La segunda edición de Reto Impulso, recibió el respaldo institucional del Proyecto Bicentenario y también con el apoyo de SUNAT y la SBS.",
       [
         "Esta edición contó con la participación de ",
-        pendiente("45 inscritos de 14 regiones", "Alcance 2021 en conflicto: Nosotros dice «más de 40 colegios de 17 regiones» (CONTENT.md §3)."),
+        pendiente("45 inscritos de 14 regiones", "Alcance 2021 en conflicto: Nosotros dice «más de 40 colegios de 17 regiones» (CONTENT.md §3).", "equipos de distintas regiones"),
         " del país. La categoría principal del curso no tuvo ninguna temática en especial, por lo que pudieron participar emprendimientos sobre diversos sectores. El único requisito que cumplieron los proyectos es no haber sido premiados por concursos similares. Adicionalmente, en el marco de los 200 años de independencia, se realizó la categoría «Emprendedores del Bicentenario» que buscaba premiar proyectos culturales que difunden nuestro patrimonio. La participación en esta categoría fue opcional.",
       ],
     ],
@@ -243,7 +244,7 @@ const edicion2021: Edicion = {
   // Transcrito del afiche Retoimpulso2021.jpg.
   // TODO(Angel): el afiche dice preinscripciones hasta el 5 de octubre y charlas el 10 y 25 de septiembre; el cronograma dice cierre de preinscripciones 10/10 y charla 29/10. ¿Cuál vale?
   avisos: [
-    "Segunda edición",
+    // «SEGUNDA EDICIÓN» del afiche se omite: ya es el subtítulo de la página.
     "Dirigido a estudiantes de 3ero, 4to y 5to de secundaria de colegios de todo el Perú.",
     [pendiente("Preinscripciones hasta el 5 de octubre.", "Choca con el cronograma (cierre de preinscripciones 10/10).")],
     [pendiente("Charlas informativas: 10 y 25 de septiembre por Facebook a las 7 pm.", "Choca con el cronograma (charla informativa 29/10).")],
@@ -254,9 +255,9 @@ const edicion2021: Edicion = {
     // Transcrito de FASES-RETO-IMPULSO.png (2022/05).
     hitos: [
       { fecha: "27/08", evento: "Inicio de preinscripción" },
-      { fecha: "10/10", evento: "Cierre de preinscripciones" },
+      { fecha: pendiente("10/10", "El afiche de 2021 dice «Preinscripciones hasta el 5 de octubre»."), evento: "Cierre de preinscripciones" },
       { fecha: "11/10", evento: "Inicio de inscripciones" },
-      { fecha: "29/10", evento: "Charla informativa" },
+      { fecha: pendiente("29/10", "El afiche de 2021 dice «Charlas informativas: 10 y 25 de septiembre»."), evento: "Charla informativa" },
       { fecha: "10/11", evento: "Cierre de inscripciones" },
       { fecha: "Del 11/11 al 27/11", evento: "Talleres y Mentorías grupales" },
       { fecha: "27/11", evento: "Cierre de inscripción extemporánea" },
@@ -266,7 +267,7 @@ const edicion2021: Edicion = {
       { fecha: "11/12", evento: "Fase final" },
       { fecha: "Del 13/12 al 22/12", evento: "Entrega de premio" },
     ],
-    imagen: "reto/2021/cronograma",
+    respaldo: "reto/2021/cronograma",
   },
   aliados: {
     titulo: "Instituciones aliadas",
@@ -287,7 +288,7 @@ const edicion2021: Edicion = {
       { region: "Ica" }, { region: "Ayacucho" }, { region: "Arequipa" }, { region: "Junín" },
       { region: "Cusco" }, { region: "Puno" },
     ],
-    imagen: "reto/2021/equipos-por-region",
+    respaldo: "reto/2021/equipos-por-region",
   },
   finalistas: {
     titulo: "Colegios clasificados a la fase final de Reto Impulso 2021",
@@ -304,18 +305,18 @@ const edicion2021: Edicion = {
       { colegio: "I.E. Estenio Torres Ramos", region: "Ancash", proyecto: "Nutrix" },
       { colegio: "Fe y Alegría N°66 Buen Socorro", region: "Junín", proyecto: "Allinallinmi Chay Yachay" },
     ],
-    imagen: "reto/2021/finalistas",
+    respaldo: "reto/2021/finalistas",
   },
   ganadores: {
     titulo: "Ganadores",
     texto: "A continuación, podrán conocer a los ganadores de nuestra segunda edición:",
     // Transcrito de 1erpuesto.jpg, 2dopuesto.jpg, 3erpuesto.jpg, PremioEB.jpg y premio-impacto.jpg (2022/05).
     lista: [
-      { premio: "Primer puesto de la categoría principal", colegio: "I.E.S. María Asunción Galindo", proyecto: "Shampoo Power Hair", region: "Puno", imagen: "reto/2021/primer-puesto" },
-      { premio: "Segundo puesto de la categoría principal", colegio: "I.E. Fe y Alegría N°66 Buen Socorro", proyecto: "Allinallinmi Chay Yachay", region: "Junín", imagen: "reto/2021/segundo-puesto" },
-      { premio: "Tercer puesto de la categoría principal", colegio: "I.E. Estenio Torres Ramos", proyecto: "Nutrix", region: "Ancash", imagen: "reto/2021/tercer-puesto" },
-      { premio: "Premio Emprendedores del Bicentenario", colegio: "I.E. Estenio Torres Ramos", proyecto: "Belleza Artesanal Caraz", region: "Ancash", imagen: "reto/2021/premio-emprendedores-bicentenario" },
-      { premio: "Premio al proyecto con mayor impacto en redes sociales", colegio: "I.E. Solidaridad II Nº 143", proyecto: "Postres Dulcymazch", region: "Lima Metropolitana", imagen: "reto/2021/premio-impacto-redes" },
+      { premio: "Primer puesto de la categoría principal", colegio: "I.E.S. María Asunción Galindo", proyecto: "Shampoo Power Hair", region: "Puno", respaldo: "reto/2021/primer-puesto" },
+      { premio: "Segundo puesto de la categoría principal", colegio: "I.E. Fe y Alegría N°66 Buen Socorro", proyecto: "Allinallinmi Chay Yachay", region: "Junín", respaldo: "reto/2021/segundo-puesto" },
+      { premio: "Tercer puesto de la categoría principal", colegio: "I.E. Estenio Torres Ramos", proyecto: "Nutrix", region: "Ancash", respaldo: "reto/2021/tercer-puesto" },
+      { premio: "Premio Emprendedores del Bicentenario", colegio: "I.E. Estenio Torres Ramos", proyecto: "Belleza Artesanal Caraz", region: "Ancash", respaldo: "reto/2021/premio-emprendedores-bicentenario" },
+      { premio: "Premio al proyecto con mayor impacto en redes sociales", colegio: "I.E. Solidaridad II Nº 143", proyecto: "Postres Dulcymazch", region: "Lima Metropolitana", respaldo: "reto/2021/premio-impacto-redes" },
     ],
   },
   galeria: [],
@@ -355,14 +356,14 @@ const edicion2022: Edicion = {
       { fecha: "8 de agosto", evento: "Inicio de inscripciones" },
       { fecha: "2 de septiembre", evento: "Charla informativa" },
       // TODO(Angel): la imagen dice 11 de septiembre; el texto de la página dice que se amplió al 30 de septiembre.
-      { fecha: "11 de septiembre", evento: "Cierre de inscripciones" },
+      { fecha: pendiente("11 de septiembre", "La página dice que las inscripciones se ampliaron hasta el 30 de septiembre."), evento: "Cierre de inscripciones" },
       { fecha: "12 de septiembre", evento: "Bienvenida de inscritos" },
       { fecha: "Del 12 al 30 de septiembre", evento: "Fase de talleres" },
       { fecha: "3 de octubre", evento: "Límite para entrega del formato final" },
       { fecha: "5 de octubre", evento: "Anuncio de finalistas" },
       { fecha: "15 de octubre", evento: "Fase final presencial" },
     ],
-    imagen: "reto/2022/cronograma",
+    respaldo: "reto/2022/cronograma",
     nota: "IMPORTANTE: Las inscripciones han sido extendidas hasta el 30 de septiembre.",
   },
   inscripciones: {
@@ -454,7 +455,7 @@ const edicion2024: Edicion = {
       { fecha: "1 de diciembre", evento: "Anuncio de finalistas" },
       { fecha: "7 de diciembre", evento: "Gran final" },
     ],
-    imagen: "reto/2024/cronograma",
+    respaldo: "reto/2024/cronograma",
     nota: "IMPORTANTE: Las inscripciones finalizan el 20 de noviembre.",
   },
   inscripciones: {

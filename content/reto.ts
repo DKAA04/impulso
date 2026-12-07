@@ -16,7 +16,7 @@ export const queEs: { titulo: string; parrafos: Texto[] } = {
     [
       // Corrección (OK de Angel, 2B): se quita la coma suelta inicial del original («,Reto Impulso…»).
       "Reto Impulso es un espacio competitivo, pero también de aprendizaje, que congrega a jóvenes de secundaria de colegios públicos y privados de Lima y de todo el país. Desde su fundación, en Reto Impulso han participado ",
-      pendiente("más de 100 instituciones educativas de 17 de las 26 regiones", "Alcance acumulado en conflicto (CONTENT.md §3)."),
+      pendiente("más de 100 instituciones educativas de 17 de las 26 regiones", "Alcance acumulado en conflicto (CONTENT.md §3).", "instituciones educativas de distintas regiones"),
       " del Perú. A fin de lograr romper las barreras demográficas, y debido a los protocolos sanitarios, esta competencias se realiza de manera virtual.",
     ],
   ],
@@ -43,7 +43,7 @@ export const porQueParticipar: { titulo: string; bloques: Bloque[] } = {
       titulo: "Espacio multicultural",
       texto: [
         "Tenemos el enorme placer de ser un concurso realmente nacional. Hemos llegado a ",
-        pendiente("más del 80% de las regiones", "Alcance acumulado en conflicto (CONTENT.md §3)."),
+        pendiente("más del 80% de las regiones", "Alcance acumulado en conflicto (CONTENT.md §3).", "distintas regiones"),
         " del país. Ello permitirá que vivas una experiencia multicultural sin precedentes.",
       ],
     },

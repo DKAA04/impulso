@@ -14,16 +14,16 @@ export const historia = {
     "El Programa IMPULSO, una iniciativa de la ONG CIDE Didáctica, surge de la necesidad de promover el emprendimiento y la innovación en colegios públicos, privados de Lima y el interior del país. Nace como iniciativa en 2019, cuando CIDE DIDÁCTICA colaboró con la FASE I (capacitación docente) del Concurso Lima Emprende, de la Municipalidad de Lima Metropolitana.",
     [
       "En 2020, capacitamos a ",
-      pendiente("miles de docentes (3652)", "Cifra de alcance en conflicto: el hub del Reto dice +3040 personas capacitadas en total (CONTENT.md §3)."),
+      pendiente("miles de docentes (3652)", "Cifra de alcance en conflicto: el hub del Reto dice +3040 personas capacitadas en total (CONTENT.md §3).", "docentes"),
       " a través de nuestros ciclo de webinars, y organizamos un concurso nacional de emprendimiento escolar en el que participaron ",
-      pendiente("53 equipos de 19 regiones", "Alcance 2020 en conflicto (CONTENT.md §3)."),
+      pendiente("53 equipos de 19 regiones", "Alcance 2020 en conflicto (CONTENT.md §3).", "equipos de distintas regiones"),
       " del país. En 2021, organizamos un curso gratuito sobre emprendimiento donde participaron ",
-      pendiente("más de 700 docentes", "Cifra de alcance sin confirmar (CONTENT.md §3)."),
+      pendiente("más de 700 docentes", "Cifra de alcance sin confirmar (CONTENT.md §3).", "docentes"),
       " y lanzamos la segunda edición de Reto Impulso, que convocó a ",
-      pendiente("más de 40 colegios de 17 regiones", "Alcance 2021 en conflicto: la página de 2021 dice 45 inscritos de 14 regiones (CONTENT.md §3)."),
+      pendiente("más de 40 colegios de 17 regiones", "Alcance 2021 en conflicto: la página de 2021 dice 45 inscritos de 14 regiones (CONTENT.md §3).", "colegios de distintas regiones"),
       " de Perú. ",
-      // TODO(Angel): «Para este 2022, tenemos muchas novedades.» está desactualizado. ¿Texto nuevo?
-      "Para este 2022, tenemos muchas novedades.",
+      // TODO(Angel): «Para este 2022, tenemos muchas novedades.» está desactualizado. ¿Texto nuevo? En producción se omite.
+      pendiente("Para este 2022, tenemos muchas novedades.", "Frase desactualizada (habla de 2022).", ""),
     ],
   ] satisfies Texto[],
 };
@@ -75,10 +75,10 @@ export const equipoDirectivo2022: { titulo: string; personas: Persona[]; vigente
   titulo: "Equipo directivo",
   vigente: false,
   personas: [
-    { nombre: "Dante León", rol: "Director General", imagen: "nosotros/equipo/dante-leon" },
-    { nombre: "Antonella Luque", rol: "Directora de Imagen y Alianzas Estratégicas", imagen: "nosotros/equipo/antonella-luque" },
-    { nombre: "Nicole Poma", rol: "Directora de Reto Impulso", imagen: "nosotros/equipo/nicole-poma" },
-    { nombre: "Claudia Llona", rol: "Directora de Gestión de Talento", imagen: "nosotros/equipo/claudia-llona" },
+    { nombre: "Dante León", rol: "Director General", respaldo: "nosotros/equipo/dante-leon" },
+    { nombre: "Antonella Luque", rol: "Directora de Imagen y Alianzas Estratégicas", respaldo: "nosotros/equipo/antonella-luque" },
+    { nombre: "Nicole Poma", rol: "Directora de Reto Impulso", respaldo: "nosotros/equipo/nicole-poma" },
+    { nombre: "Claudia Llona", rol: "Directora de Gestión de Talento", respaldo: "nosotros/equipo/claudia-llona" },
   ],
 };
 

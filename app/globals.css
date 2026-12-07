@@ -184,8 +184,37 @@
   }
 }
 
+/* ── Marcas de desarrollo (components/sitio/texto-rico.tsx) ─────────────────
+   Solo existen en `npm run dev`; en el export no se renderizan. */
+.pendiente-dev {
+  background: #fff1b8;
+  color: #5c1a0e;
+  outline: 2px dashed #b42318;
+  outline-offset: 1px;
+  padding: 0 0.15em;
+  cursor: help;
+}
+.solo-dev {
+  border: 2px dashed #b42318;
+  border-radius: var(--radius);
+  padding: 1rem 1.25rem;
+  background: rgb(255 241 184 / 0.35);
+}
+.solo-dev__etiqueta {
+  font-size: var(--text-small);
+  font-weight: 700;
+  color: #b42318;
+  margin-bottom: 0.75rem;
+}
+.tono-noche .solo-dev__etiqueta {
+  color: #ffb4a8;
+}
+
 /* ── Hero de la portada (components/ui/liquid-sculpture-hero.tsx) ──────────
    Ajusta el estilo del componente a la marca sin tocar su CSS interno. */
+.hero-incuba .sh-fallback {
+  object-fit: contain; /* el foco fijo nunca se deforma, aunque la caja aún no tenga su proporción */
+}
 .hero-incuba .sh-h1 {
   color: inherit;
   font-weight: 900;

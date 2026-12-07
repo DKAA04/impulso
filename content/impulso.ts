@@ -13,7 +13,7 @@ export const encabezado = {
   titulo: "Impulso",
   // TODO(Angel): jerarquía antigua — presenta a Impulso como «programa» de CIDE Didáctica.
   bajada: "Programa de promoción de emprendimiento escolar de CIDE Didáctica",
-  logo: "marca/impulso" satisfies ClaveImagen,
+  logo: "marca/impulso" as const satisfies ClaveImagen,
 };
 
 export const presentacion: Texto[] = [
@@ -41,7 +41,7 @@ export const proyectos = {
       titulo: "Reto Impulso",
       texto: [
         "Fundado en 2020, el Concurso Nacional de Innovación y Emprendimiento Escolar «Reto Impulso» es uno de los más importantes del país. Durante sus dos ediciones pasadas, ha convocado a ",
-        pendiente("más de 45 equipos de más de 17 regiones", "Alcance acumulado del Reto en conflicto (CONTENT.md §3)."),
+        pendiente("más de 45 equipos de más de 17 regiones", "Alcance acumulado del Reto en conflicto (CONTENT.md §3).", "equipos de distintas regiones"),
         " de Perú, recibiendo el apoyo de entidades como la SBS, SUNAT, la CCL y varias universidades.",
       ],
       imagen: "impulso/reto-impulso",

@@ -55,7 +55,7 @@ export const porQueSerMiembro: { titulo: string; bloques: (Bloque & { enlace?: E
       titulo: "Promovemos un espacio intercultural",
       texto: [
         "Nuestro alcance nacional nos permite generar un espacio intercultural. En evento pasados, hemos logrado contar con colegios de ",
-        pendiente("17 regiones", "Alcance acumulado en conflicto (CONTENT.md §3)."),
+        pendiente("17 regiones", "Alcance acumulado en conflicto (CONTENT.md §3).", "distintas regiones"),
         ".",
       ],
     },

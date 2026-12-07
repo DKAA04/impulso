@@ -1366,7 +1366,8 @@ export default function SculptureHero(props: SculptureHeroProps) {
   const contentRef = React.useRef<HTMLDivElement>(null)
   const backdropRef = React.useRef<HTMLDivElement>(null)
   const engineRef = React.useRef<LiquidEngine | null>(null)
-  const aspectRef = React.useRef(1983 / 793)
+  // proporción provisional hasta que carga la imagen (antes: la de la imagen de demo)
+  const aspectRef = React.useRef(1)
   const [isTouch, setIsTouch] = React.useState(false)
 
   const layout = React.useRef({ scale: sculptureScale, mobileScale: mobileSculptureScale, x: sculptureX, y: sculptureY })
